@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Darren Cronin, design leader with 20+ years shaping complex digital products and services for UK government and leading consumer brands.">
+<meta property="og:title" content="Darren Cronin, design leader">
+<meta property="og:description" content="Untangling complex systems into clear, inclusive services. Case studies from DfE, HMRC, Pearson, Tesco Mobile and more.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Darren Cronin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap">
+<style>
+/* Layout: one reading column on a cool paper ground; the hero carries a tangle-to-order line drawing, work is an index ledger, each case study is its own view. */
+:root{
+  --paper:#F2F4F1; --surface:#E7EBE7; --ink:#15191C; --muted:#56615D; --rule:#CDD4CF;
+  --accent:#0E6B63; --mark:#C98A0C; --mark-bg:#F6E7C4;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --measure:66ch; --wide:1120px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0F1312; --surface:#171D1C; --ink:#E5E9E5; --muted:#99A49F; --rule:#2B3331;
+  --accent:#5CC7BA; --mark:#EDB43B; --mark-bg:#3A2E12; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F1312; --surface:#171D1C; --ink:#E5E9E5; --muted:#99A49F; --rule:#2B3331;
+  --accent:#5CC7BA; --mark:#EDB43B; --mark-bg:#3A2E12; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--wide);margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
+.label{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08}
+
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{font-family:var(--display);font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;font-size:1rem}
+.nav{display:flex;gap:clamp(12px,3vw,28px);font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding-block:clamp(48px,9vw,104px) 0}
+.hero .label{margin-bottom:20px}
+.hero h1{font-size:clamp(2.2rem,6.2vw,4.6rem);font-weight:750;font-stretch:112%;letter-spacing:-.02em;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px 48px;margin-top:32px;max-width:900px;color:var(--muted)}
+.intro p{margin:0}
+.tangle{display:block;width:100%;height:clamp(150px,22vw,240px);margin-top:clamp(32px,6vw,56px);cursor:crosshair}
+.tangle-cap{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--rule);padding-top:10px;margin-top:4px}
+
+/* sections */
+section{padding-block:clamp(56px,9vw,104px)}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:8px}
+.sec-head h2{font-size:clamp(1.6rem,3.6vw,2.4rem);font-weight:750;font-stretch:118%;text-transform:uppercase;letter-spacing:-.01em}
+
+/* outcomes ledger */
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}
+.ledger div{display:grid;grid-template-columns:7.5rem 1fr;gap:16px;align-items:baseline;padding-block:18px;border-bottom:1px solid var(--rule)}
+.ledger b{font-family:var(--display);font-weight:750;font-stretch:110%;font-size:1.65rem;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.ledger span{color:var(--muted);font-size:.98rem;line-height:1.45}
+.ledger i{font-style:normal;display:block;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;margin-top:4px;color:var(--accent)}
+
+/* work index */
+.index{list-style:none;margin:0;padding:0}
+.index a{display:grid;grid-template-columns:8.5rem minmax(0,1.1fr) minmax(0,1.4fr) 1.5rem;gap:8px 24px;align-items:baseline;padding-block:22px;border-bottom:1px solid var(--rule);text-decoration:none;transition:background .2s,padding .2s}
+.index a:hover{background:var(--surface);padding-inline:12px}
+.index .yr{font-family:var(--mono);font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.index .cl{font-family:var(--display);font-weight:700;font-stretch:115%;font-size:clamp(1.2rem,2.4vw,1.6rem);text-transform:uppercase;letter-spacing:-.005em;line-height:1.1}
+.index .pj{color:var(--muted);font-size:.98rem;line-height:1.45}
+.index .pj strong{display:block;color:var(--ink);font-weight:600}
+.index .ar{font-family:var(--mono);color:var(--accent);transition:transform .2s}
+.index a:hover .ar{transform:translateX(4px)}
+@media (max-width:720px){
+  .index a{grid-template-columns:minmax(0,1fr) 1.5rem}
+  .index .yr{grid-column:1/-1}
+  .index .pj{grid-column:1}
+  .index .ar{grid-row:2;grid-column:2}
+}
+
+.archive{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:40px}
+.archive a{background:var(--paper);padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:140px}
+.archive a:hover{background:var(--surface)}
+.archive h3{font-size:1.05rem;font-stretch:115%;font-weight:700;text-transform:uppercase}
+.archive p{margin:0;font-size:.92rem;color:var(--muted);line-height:1.45}
+.archive .label{margin-top:auto}
+
+/* approach */
+.principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 40px;margin:28px 0 8px}
+.principles p{margin:0;padding-left:16px;border-left:3px solid var(--accent);font-size:1.02rem}
+.lede{max-width:var(--measure);font-size:1.15rem;margin:28px 0 0}
+.steps{list-style:none;margin:40px 0 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 48px}
+.steps li{counter-increment:s;padding-block:24px;border-top:1px solid var(--rule);display:grid;grid-template-columns:3rem minmax(0,1fr);gap:4px 12px}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--mono);font-size:.85rem;color:var(--accent);padding-top:5px}
+.steps h3{font-size:1.25rem;font-stretch:112%;font-weight:700}
+.steps p{grid-column:2;margin:6px 0 0;color:var(--muted);font-size:.98rem}
+.steps .tags{grid-column:2;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-family:var(--mono);font-size:.72rem;padding:3px 8px;border:1px solid var(--rule);border-radius:2px;color:var(--muted)}
+
+/* contact */
+.contact{border-top:2px solid var(--ink)}
+.contact h2{font-size:clamp(2rem,6vw,4rem);font-weight:780;font-stretch:118%;letter-spacing:-.02em;max-width:14ch;margin-top:16px}
+.cta{display:inline-flex;align-items:center;gap:12px;margin-top:32px;padding:14px 22px;background:var(--ink);color:var(--paper);text-decoration:none;font-family:var(--mono);font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.cta:hover{background:var(--accent)}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:24px}
+
+/* case study */
+.case{padding-block:clamp(32px,6vw,64px) clamp(56px,8vw,96px)}
+.back{font-family:var(--mono);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--ink)}
+.case header{margin-top:36px;padding-bottom:28px;border-bottom:2px solid var(--ink)}
+.case h1{font-size:clamp(2rem,5.6vw,4rem);font-weight:760;font-stretch:115%;letter-spacing:-.02em;margin-top:12px;max-width:20ch}
+.case h1:focus{outline:none}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px 32px;margin:0;padding-block:28px;border-bottom:1px solid var(--rule)}
+.meta dt{margin-bottom:4px}
+.meta dd{margin:0;font-size:.98rem;line-height:1.45}
+.glance{margin:40px 0;padding:24px clamp(18px,3vw,32px);background:var(--mark-bg);max-width:calc(var(--measure) + 64px)}
+.glance .label{color:var(--ink)}
+.glance ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.glance li{padding-left:22px;position:relative}
+.glance li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--mark)}
+.prose{max-width:var(--measure)}
+.prose h2{font-size:1.35rem;font-weight:720;font-stretch:112%;margin:44px 0 10px}
+.prose p{margin:0 0 14px}
+.prose ul{margin:0 0 14px;padding-left:1.2em}
+.prose li{margin-bottom:6px}
+.prose li::marker{color:var(--accent)}
+.prose .note{font-style:italic;color:var(--muted)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin-top:64px}
+.pager a{background:var(--paper);padding:20px;text-decoration:none;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pager a:hover{background:var(--surface)}
+.pager a:last-child{text-align:right}
+.pager strong{font-family:var(--display);font-stretch:112%;font-weight:700;text-transform:uppercase}
+.pager .empty{background:var(--paper)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Darren Cronin</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#approach">Approach</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <div class="wrap hero" id="top">
+    <p class="label">Design leader · UX &amp; interaction design · 20+ years</p>
+    <h1>I untangle complex systems and turn them into <em>clear, inclusive services.</em></h1>
+    <div class="intro">
+      <p>I’m a design leader with over twenty years’ experience shaping complex digital products and services, from national government programmes to some of the UK’s best-known consumer brands.</p>
+      <p>I’ve led and grown high-performing design teams, embedded design systems at scale, and delivered measurable business outcomes for services used by millions.</p>
+    </div>
+    <canvas class="tangle" id="tangle" aria-hidden="true"></canvas>
+    <div class="tangle-cap label"><span>Complexity in</span><span>Clarity out</span></div>
+  </div>
+
+  <section class="wrap" aria-labelledby="outcomes-h">
+    <div class="sec-head"><h2 id="outcomes-h">Selected outcomes</h2><span class="label">Measured in delivery</span></div>
+    <div class="ledger">
+      <div><b>14 → 4</b><span>Steps in the purchase journey after a mobile-first redesign<i>Tesco Mobile</i></span></div>
+      <div><b>+350%</b><span>Growth in online handset sales<i>Tesco Mobile</i></span></div>
+      <div><b>⅔</b><span>Cut in task completion time across key authoring workflows<i>Pearson</i></span></div>
+      <div><b>−30%</b><span>Design duplication and debt, through shared patterns<i>HMRC · Making Tax Digital</i></span></div>
+      <div><b>19</b><span>Interaction designers led across 8 service squads<i>HMRC · Making Tax Digital</i></span></div>
+      <div><b>15,000+</b><span>Schools moved from paper to a national digital assessment service<i>Department for Education</i></span></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="work" aria-labelledby="work-h">
+    <div class="sec-head"><h2 id="work-h">Case studies</h2><span class="label">2013 – 2026</span></div>
+    <ul class="index">
+      <li><a href="#dfe"><span class="yr">2025 – 2026</span><span class="cl">Department for Education</span><span class="pj"><strong>Digitising national assessments</strong>Lead Designer · Standards &amp; Testing Agency</span><span class="ar">→</span></a></li>
+      <li><a href="#hmrc"><span class="yr">2022 – 2025</span><span class="cl">HM Revenue &amp; Customs</span><span class="pj"><strong>Making Tax Digital</strong>Lead Interaction Designer · design leadership at programme scale</span><span class="ar">→</span></a></li>
+      <li><a href="#modu"><span class="yr">2022</span><span class="cl">modu.digital</span><span class="pj"><strong>Direct-to-customer insurance</strong>Principal Designer · strategic inception</span><span class="ar">→</span></a></li>
+      <li><a href="#tnl2"><span class="yr">2022</span><span class="cl">The National Lottery</span><span class="pj"><strong>Licence 4 bid support</strong>Lead Product Designer · future-state experience</span><span class="ar">→</span></a></li>
+      <li><a href="#pearson"><span class="yr">2019 – 2022</span><span class="cl">Pearson</span><span class="pj"><strong>Global authoring platform &amp; design system</strong>Principal Designer</span><span class="ar">→</span></a></li>
+      <li><a href="#tescomobile"><span class="yr">2015 – 2018</span><span class="cl">Tesco Mobile</span><span class="pj"><strong>eCommerce, self-service &amp; apps</strong>Lead UX and UI Designer</span><span class="ar">→</span></a></li>
+      <li><a href="#tesco"><span class="yr">2013 – 2015</span><span class="cl">Tesco</span><span class="pj"><strong>UK &amp; international grocery</strong>UX/UI lead across 8 markets</span><span class="ar">→</span></a></li>
+    </ul>
+
+    <div class="archive" aria-label="Earlier work">
+      <a href="#iedigital"><span class="label">2013</span><h3>IE Digital</h3><p>White-label, fully responsive banking wireframes.</p><span class="label">View →</span></a>
+      <a href="#o2"><span class="label">2006 – 2013</span><h3>O2</h3><p>My O2 self-service, used by 2M+ people a day, plus O2 Money and mobile apps.</p><span class="label">View →</span></a>
+      <a href="#visa"><span class="label">2010 – 2012</span><h3>Visa</h3><p>Mobile contactless payment pilot for the London 2012 Olympics.</p><span class="label">View →</span></a>
+      <a href="#bluebarracuda"><span class="label">2006</span><h3>Nectar &amp; T-Mobile</h3><p>Campaign microsite and partner email design at Blue Barracuda.</p><span class="label">View →</span></a>
+      <a href="#tnl"><span class="label">2004 – 2006</span><h3>The National Lottery</h3><p>Design lead on an award-winning £1.4m website redesign.</p><span class="label">View →</span></a>
+      <a href="#three"><span class="label">2001 – 2003</span><h3>Three</h3><p>Interactive training and manuals for the UK’s first 3G network.</p><span class="label">View →</span></a>
+    </div>
+  </section>
+
+  <section class="wrap" id="approach" aria-labelledby="approach-h">
+    <div class="sec-head"><h2 id="approach-h">How I work</h2><span class="label">Adapted to risk and uncertainty</span></div>
+    <p class="lede">My approach is informed by frameworks like the double diamond, but I adapt it to the problem, the constraints and how much is unknown. The aim is shared understanding, early testing, and practical, user-centred solutions that can actually be delivered.</p>
+    <div class="principles">
+      <p>The depth of discovery depends on risk and uncertainty.</p>
+      <p>I favour early testing over polished artefacts.</p>
+      <p>Delivery constraints inform design decisions, not the other way around.</p>
+    </div>
+    <ol class="steps">
+      <li><h3>Understand the problem</h3><p>Build a shared picture of user needs, business context, constraints and measures of success, so decisions rest on evidence rather than assumptions.</p><div class="tags"><span>Stakeholder interviews</span><span>Shadowing users &amp; staff</span><span>Desk research</span><span>Data review</span></div></li>
+      <li><h3>Identify opportunities</h3><p>Map the current experience, turn assumptions into testable hypotheses and agree outcomes. At HMRC, experience maps showed every squad where its service handed off to others.</p><div class="tags"><span>As-is journeys</span><span>Hypotheses</span><span>Success measures</span></div></li>
+      <li><h3>Ideate and prototype</h3><p>Explore collaboratively with designers, developers and product, starting low-fidelity to reduce risk and build shared ownership.</p><div class="tags"><span>Sketches</span><span>Wireframes</span><span>Interactive prototypes</span></div></li>
+      <li><h3>Test and iterate</h3><p>Testing runs throughout, not as a single phase. At Tesco Mobile, early low-fidelity testing helped cut a 14-step journey to 4.</p><div class="tags"><span>Usability testing</span><span>A/B testing</span><span>Guerrilla testing</span><span>WCAG</span></div></li>
+      <li><h3>Deliver and support</h3><p>Design doesn’t stop at handover. I stay close to delivery teams, clarify intent and adapt as constraints emerge, so what goes live still meets the user need.</p></li>
+      <li><h3>Reflect and improve</h3><p>After delivery, I look back at outcome and process: what worked, what could be better, and how the approach should change next time.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap contact" id="contact" aria-labelledby="contact-h">
+    <p class="label">Contact</p>
+    <h2 id="contact-h">Have a complex service that needs untangling?</h2>
+    <a class="cta" href="https://www.linkedin.com/in/darren-cronin-83055b2/" target="_blank" rel="noopener">Connect on LinkedIn <span aria-hidden="true">→</span></a>
+  </section>
+</main>
+
+<!-- ============ CASE STUDIES ============ -->
+<div class="wrap">
+
+<article class="case" id="dfe" data-title="Department for Education">
+  <a class="back" href="#work">← All work</a>
+  <header><p class="label">Department for Education · Standards &amp; Testing Agency</p><h1 tabindex="-1">Digitising national assessments for primary schools</h1></header>
+  <dl class="meta">
+    <div><dt class="label">Role</dt><dd>Lead Designer</dd></div>
+    <div><dt class="label">Duration</dt><dd>July 2025 – January 2026</dd></div>
+    <div><dt class="label">Scope</dt><dd>Reception Baseline Assessment and Phonics Screening Check</dd></div>
+    <div><dt class="label">Scale</dt><dd>National service for 15,000+ schools in England</dd></div>
+  </dl>
+  <div class="glance"><p class="label">Outcomes</p><ul>
+    <li>Replaced manual, paper-based processes with a national digital service</li>
+    <li>Reduced administrative time for teachers, giving more time for the classroom</li>
+    <li>Improved consistency, accessibility and clarity across assessment delivery</li>
+    <li>Strengthened collaboration between design, policy, psychometrics and engineering</li>
+  </ul></div>
+  <div class="prose">
+    <h2>Context</h2>
+    <p>The Department for Education runs the national assessment programmes used across primary education in England. This work digitised the Reception Baseline Assessment and the Phonics Screening Check, both previously delivered on paper at national scale.</p>
+    <p>The services sit where education policy, psychometrics, accessibility and digital delivery meet. Complex assessment rules had to become services that work for teachers, suit young children and hold up nationally.</p>
+    <h2>The problem</h2>
+    <p>Paper-based processes created administrative burden for teachers and inconsistency between schools. The new service had to:</p>
+    <ul><li>Work at national scale across 15,000+ schools</li><li>Preserve psychometric validity</li><li>Meet accessibility and GDS standards</li><li>Align with complex policy and operational constraints</li><li>Be practical to build, operate and support long term</li></ul>
+    <h2>My role</h2>
+    <p>I led end-to-end interaction design across the assessment planning service, owning experience design and day-to-day delivery. I worked closely with senior DfE stakeholders, psychometricians responsible for assessment validity, senior engineers, and product and delivery managers.</p>
+    <h2>Key decisions</h2>
+    <ul><li>Prioritise clarity and reliability for teachers delivering assessments under time pressure</li><li>Support both planning and live assessment delivery</li><li>Turn complex assessment rules into simple, constrained interactions</li><li>Work alongside psychometricians to protect assessment intent and integrity</li><li>Balance accessibility requirements with usability in early-years settings</li></ul>
+    <h2>Design and delivery</h2>
+    <ul><li>Designed and owned core journeys from assessment planning through to submission</li><li>Created and iterated low- to high-fidelity prototypes to test assumptions and reduce delivery risk</li><li>Embedded accessibility and inclusive design throughout, aligned with WCAG and GDS standards</li><li>Developed reusable patterns and components for consistency across assessment services</li><li>Supported teams during build, reviewed implementation and adapted designs as constraints emerged</li></ul>
+    <h2>What I learned</h2>
+    <p>Designing services tied to policy and assessment validity needs precision and restraint. Small decisions had a direct effect on trust, consistency and national outcomes, and close collaboration with specialist disciplines was essential.</p>
+  </div>
+  <nav class="pager" aria-label="More case studies"></nav>
+</article>
+
+<article class="case" id="hmrc" data-title="HM Revenue & Customs">
+  <a class="back" href="#work">← All work</a>
+  <header><p class="label">HM Revenue &amp; Customs</p><h1 tabindex="-1">Leading design across Making Tax Digital</h1></header>
+  <dl class="meta">
+    <div><dt class="label">Role</dt><dd>Lead Interaction Designer</dd></div>
+    <div><dt class="label">Duration</dt><dd>June 2022 – June 2025</dd></div>
+    <div><dt class="label">Scope</dt><dd>National digital services for tax filing and payments</dd></div>
+    <div><dt class="label">Impact</dt><dd>Core programme supporting millions of UK taxpayers and businesses</dd></div>
+  </dl>
+  <div class="glance"><p class="label">Outcomes</p><ul>
+    <li>Reduced design duplication and debt by over 30% through pattern reuse</li>
+    <li>Improved delivery cadence across service teams by around 25%</li>
+    <li>Led up to 19 interaction designers across 8 service squads</li>
+    <li>A more confident, connected design community within HMRC</li>
+  </ul></div>
+  <div class="prose">
+    <h2>Context</h2>
+    <p>Making Tax Digital is a flagship government programme to simplify tax reporting and payments and move the UK tax system to fully digital services. It spans many services, user groups and delivery teams, in a highly regulated environment.</p>
+    <h2>The organisational challenge</h2>
+    <p>Multiple suppliers owned different parts of the service landscape, with little shared context. That led to duplicated effort, inconsistent decisions and solutions that didn’t scale. On top of that:</p>
+    <ul><li>Poorly defined statements of work limited design influence</li><li>Disjointed roadmaps stopped teams aligning on shared outcomes</li><li>Decisions made in isolation conflicted with other services</li><li>Patterns were rarely reused, despite similar user needs</li></ul>
+    <h2>My role</h2>
+    <p>I held a senior design leadership role across the programme, responsible for interaction design leadership, team oversight and strategic contribution across multiple services. I was also assessor-trained and sat on service assessment panels for teams moving through Discovery, Alpha, Beta and Live, reviewing services against GDS standards.</p>
+    <p>Alongside this, I worked to improve collaboration across organisational boundaries: aligning suppliers around shared patterns, supporting clearer scopes of work and creating forums to review decisions in a wider service context.</p>
+    <h2>Leadership and design direction</h2>
+    <ul><li>Led multiple interaction design teams, supporting up to 19 designers across 8 squads</li><li>Shaped design direction for clarity and consistency at scale</li><li>Influenced and evolved the programme’s user-centred design strategy</li><li>Championed a pattern-first, accessibility-first approach</li><li>Refined internal design processes, raising delivery cadence and velocity by around 25%</li><li>Contributed reusable, accessible patterns to the GOV.UK and HMRC design systems</li><li>Sat on the Design System working group governing new patterns and components</li><li>Ran critiques, workshops and communities of practice, and mentored designers</li></ul>
+    <h2>Key decisions</h2>
+    <ul><li>Prioritise consistency and predictability in services taxpayers use repeatedly</li><li>Invest in shared patterns to reduce duplication and cognitive load</li><li>Embed accessibility early to avoid downstream risk</li><li>Treat design systems, standards and assessments as core delivery infrastructure, not visual libraries</li></ul>
+    <h2>What I learned</h2>
+    <p>Systemic improvement came from alignment, shared standards and sustained investment in people and process, not from individual screens. Design systems and communities of practice are what sustain quality in complex government programmes.</p>
+  </div>
+  <nav class="pager" aria-label="More case studies"></nav>
+</article>
+
+<article class="case" id="modu" data-title="modu.digital">
+  <a class="back" href="#work">← All work</a>
+  <header><p class="label">modu.digital</p><h1 tabindex="-1">Testing a direct-to-customer model for insurers</h1></header>
+  <dl class="meta">
+    <div><dt class="label">Role</dt><dd>Principal Designer</dd></div>
+    <div><dt class="label">Duration</dt><dd>April – June 2022</dd></div>
+    <div><dt class="label">Scope</dt><dd>Strategic UX inception for direct-to-consumer insurance</dd></div>
+    <div><dt class="label">Impact</dt><dd>Validated new experience models with clear commercial potential</dd></div>
+  </dl>
+  <div class="glance"><p class="label">Outcomes</p><ul>
+    <li>Concepts validated by the client, showing potential to raise renewal revenue by up to 15%</li>
+    <li>Evidence of strong customer appetite for simpler, direct engagement</li>
+    <li>Clear opportunities to reduce friction and build customer trust</li>
+  </ul></div>
+  <div class="prose">
+    <h2>Context</h2>
+    <p>modu.digital is a consultancy helping insurers modernise customer experience and operating models. This inception explored how an insurer could build direct relationships with customers and rely less on broker-led channels.</p>
+    <h2>The problem</h2>
+    <p>Heavy reliance on brokers limited direct customer relationships and ownership of the experience. The client wanted to know whether a direct model could improve engagement and retention, reduce broker dependency and open new commercial opportunities, before committing to full delivery.</p>
+    <h2>My role</h2>
+    <p>I led UX strategy and experience design: defining end-to-end concepts, designing journeys across channels, building interactive prototypes in Figma and aligning senior stakeholders around new operating and experience models.</p>
+    <h2>Key decisions</h2>
+    <ul><li>Use renewal as the primary entry point for direct engagement</li><li>Design an omnichannel experience across web, mobile and messaging</li><li>Use SMS as a lightweight channel for timely interaction</li><li>Prioritise clarity and trust over feature richness</li></ul>
+    <h2>Concepts explored</h2>
+    <ul><li>An omnichannel renewal experience letting insurers communicate directly with policyholders</li><li>SMS renewals, so customers could review and renew through simple text interactions</li><li>Contextual upsell of value-add products at key moments in the customer lifecycle</li></ul>
+    <p class="note">Delivery was paused after the inception because of internal organisational changes at the client.</p>
+    <h2>What I learned</h2>
+    <p>Focused inception work is a good way to de-risk large strategic bets. In regulated industries, experience design has to be aligned with the operating model from the start.</p>
+  </div>
+  <nav class="pager" aria-label="More case studies"></nav>
+</article>
+
+<article class="case" id="tnl2" data-title="The National Lottery">
+  <a class="back" href="#work">← All work</a>
+  <header><p class="label">The National Lottery · Camelot</p><h1 tabindex="-1">A future-state experience for the Licence 4 bid</h1></header>
+  <dl class="meta">
+    <div><dt class="label">Role</dt><dd>Lead Product Designer</dd></div>
+    <div><dt class="label">Duration</dt><dd>January – May 2022</dd></div>
+    <div><dt class="label">Scope</dt><dd>Digital and omnichannel customer experience</dd></div>
+    <div><dt class="label">Impact</dt><dd>Future-state experience design supporting Camelot’s Licence 4 bid</dd></div>
+  </dl>
+  <div class="glance"><p class="label">Outcomes</p><ul>
+    <li>A clear, credible future-state vision across digital and retail channels</li>
+    <li>Showed alignment between strategic ambition and practical delivery</li>
+    <li>A coherent omnichannel narrative grounded in feasibility</li>
+  </ul></div>
+  <div class="prose">
+    <h2>Context</h2>
+    <p>Camelot needed a compelling, credible vision for how The National Lottery’s customer experience would evolve across digital platforms and retail as part of its bid for the fourth licence.</p>
+    <h2>The problem</h2>
+    <p>The vision had to show evaluators how a modern, integrated experience could support long-term player engagement, work seamlessly across retail and digital, stay accessible at national scale and be realistic within regulatory constraints.</p>
+    <h2>My role</h2>
+    <p>I led experience design across the engagement: shaping the future-state vision, designing journeys across mobile, web and retail, translating business strategy into experience-led requirements and producing flows and low- to mid-fidelity artefacts to validate concepts.</p>
+    <h2>Key decisions</h2>
+    <ul><li>Focus on core player journeys rather than speculative features</li><li>Integrate retail and digital touchpoints</li><li>Prioritise clarity, trust and ease of use for a broad audience</li><li>Keep every concept feasible within regulatory and operational limits</li></ul>
+    <h2>Design work</h2>
+    <ul><li>Mobile-first journeys for ticket purchase, management and results</li><li>Integrated wallet and payment experiences across channels</li><li>Onboarding and guidance for both occasional and regular players</li><li>Simplified interaction patterns at key moments</li></ul>
+    <p class="note">The licence was ultimately awarded to Allwyn Entertainment.</p>
+    <h2>What I learned</h2>
+    <p>In high-stakes bids, future-state design has to balance ambition with credibility, and experience quality is one factor among wider commercial and regulatory decisions.</p>
+  </div>
+  <nav class="pager" aria-label="More case studies"></nav>
+</article>
+
+<article class="case" id="pearson" data-title="Pearson">
+  <a class="back" href="#work">← All work</a>
+  <header><p class="label">Pearson plc</p><h1 tabindex="-1">Unifying a global authoring platform and its design system</h1></header>
+  <dl class="meta">
+    <div><dt class="label">Role</dt><dd>Principal Designer</dd></div>
+    <div><dt class="label">Duration</dt><dd>January 2019 – September 2022</dd></div>
+    <div><dt class="label">Scope</dt><dd>Global platform · design system · web, tablet &amp; mobile</dd></div>
+    <div><dt class="label">Impact</dt><dd>Used by educators and content creators supporting 500M+ learners</dd></div>
+  </dl>
+  <div class="glance"><p class="label">Outcomes</p><ul>
+    <li>Task completion times cut by up to two-thirds across key workflows</li>
+    <li>Single sign-on enabled seamless movement between tools</li>
+    <li>Design system became the foundation for Project Elm, Pearson’s global platform initiative</li>
+    <li>Improved usability and visual consistency across the toolset</li>
+  </ul></div>
+  <div class="prose">
+    <h2>Context</h2>
+    <p>Pearson, the world’s largest education company, grew through acquisition, leaving a fragmented authoring ecosystem of disconnected tools, inconsistent patterns and duplicated functionality. Teachers, authors and subject experts used these tools dozens of times a day, so usability and performance were critical.</p>
+    <h2>The problem</h2>
+    <ul><li>Fragmented authoring and framework tools with inconsistent UX and UI</li><li>Legacy interfaces reflecting pre-acquisition branding</li><li>Poor handoffs, with repeated sign-ins and context switching</li><li>Outdated front-end patterns, with load times of up to 8 minutes</li><li>High-frequency users repeating the same tasks 30–50 times a day</li></ul>
+    <h2>Goals</h2>
+    <ul><li>A single sign-on dashboard for all authoring tools</li><li>A unified design system and common design language</li><li>Re-platform and redesign key tools for speed and usability</li></ul>
+    <h2>My role</h2>
+    <p>As sole UX/UI designer on the global platform initiative, I owned experience direction, design system evolution and cross-region alignment, working with stakeholders and product owners across the US and UK and engineering teams in India.</p>
+    <ul><li>Led discovery with users, vendors and internal teams to prioritise high-impact improvements</li><li>Defined criteria separating UX redesign from visual rebranding, focusing investment</li><li>Redesigned core tools with modern patterns, delivered sprint-ready</li><li>Owned and evolved the design system, components and pattern libraries</li></ul>
+    <h2>Key decisions</h2>
+    <ul><li>Prioritise workflow efficiency over cosmetic change</li><li>Standardise navigation, information architecture and interaction patterns</li><li>Design components that scale across web, tablet and mobile</li><li>Balance global consistency with regional and product needs</li></ul>
+    <h2>Design system</h2>
+    <p>I evolved the original Blueprint design system into a production-ready system aligned with React and Material UI, giving the ecosystem a shared visual and interaction language and improving accessibility, performance and consistency across regions.</p>
+    <h2>What I learned</h2>
+    <p>For high-frequency professional users, small efficiency gains compound into large impact. Design systems also drive organisational alignment, delivery speed and long-term scalability.</p>
+  </div>
+  <nav class="pager" aria-label="More case studies"></nav>
+</article>
+
+<article class="case" id="tescomobile" data-title="Tesco Mobile">
+  <a class="back" href="#work">← All work</a>
+  <header><p class="label">Tesco Mobile</p><h1 tabindex="-1">Rebuilding eCommerce and self-service, mobile first</h1></header>
+  <dl class="meta">
+    <div><dt class="label">Role</dt><dd>Lead UX and UI Designer</dd></div>
+    <div><dt class="label">Duration</dt><dd>June 2015 – December 2018</dd></div>
+    <div><dt class="label">Scope</dt><dd>Responsive eCommerce, self-service and native app redesign</dd></div>
+    <div><dt class="label">Impact</dt><dd>Foundations for digital growth, less friction, higher conversion</dd></div>
+  </dl>
+  <div class="glance"><p class="label">Outcomes</p><ul>
+    <li>Purchase flow cut from 14 steps to 4</li>
+    <li>Online handset sales up by over 350%</li>
+    <li>Basket abandonment reduced by around 80%</li>
+    <li>Average purchase time cut from 45 to around 22 minutes</li>
+    <li>Mobile app usage grew to over 1 million users</li>
+    <li>Net Promoter Score up by nearly 5 points</li>
+  </ul></div>
+  <div class="prose">
+    <h2>Context</h2>
+    <p>I joined during a period of major digital transformation. Tesco Mobile relied on external vendors, fragmented desktop experiences and limited self-service, and core journeys were slow and hard to change. The ambition was a modern, mobile-first, responsive shop and self-service experience that would reduce reliance on call centres and stores.</p>
+    <p>Tesco Mobile was the first UK network to let customers build their own tariff, choosing exactly the minutes, texts and data they needed. I designed and implemented the core features behind that flexibility.</p>
+    <h2>The problem</h2>
+    <ul><li>A fragmented purchase journey of up to 14 steps</li><li>An average purchase time of 45 minutes</li><li>Basket abandonment above 80%</li><li>High call volumes caused by poor self-service</li><li>Little ability to test or iterate without major delivery effort</li></ul>
+    <h2>My role</h2>
+    <p>I led UX and UI across the responsive website, eCommerce platform and the Pay Monthly and PAYG apps, set up design governance across channels and worked end to end from discovery to live with CX, product, engineering and external partners.</p>
+    <h2>Key decisions</h2>
+    <ul><li>Mobile-first and responsive across every journey</li><li>Simplify tariff structures and reduce forced decisions</li><li>Remove mandatory account creation before purchase</li><li>Let journeys be completed online or in store</li><li>Prioritise speed, clarity and control for price-sensitive customers</li></ul>
+    <h2>Design and experimentation</h2>
+    <p>Work covered product listing and detail pages, user-centred tariff configuration and data buffers, purchase and confirmation flows, and self-service journeys to reduce contact-centre demand. I ran A/B tests at scale against acquisition personas, and the insights shaped both design and commercial strategy.</p>
+    <h2>What I learned</h2>
+    <p>In high-volume consumer journeys, removing friction and unnecessary commitment points directly improves conversion and satisfaction. Strong design governance matters when delivery scales across many teams and partners.</p>
+  </div>
+  <nav class="pager" aria-label="More case studies"></nav>
+</article>
+
+<article class="case" id="tesco" data-title="Tesco">
+  <a class="back" href="#work">← All work</a>
+  <header><p class="label">Tesco</p><h1 tabindex="-1">Online grocery across the UK and eight international markets</h1></header>
+  <dl class="meta">
+    <div><dt class="label">Role</dt><dd>UX and UI design lead</dd></div>
+    <div><dt class="label">Duration</dt><dd>April 2013 – June 2015</dd></div>
+    <div><dt class="label">Scope</dt><dd>Grocery eCommerce across web, mobile web and native apps</dd></div>
+    <div><dt class="label">Markets</dt><dd>UK, Thailand, Malaysia, China, Poland, Czech Republic, Slovakia, Hungary, Turkey</dd></div>
+  </dl>
+  <div class="glance"><p class="label">Outcomes</p><ul>
+    <li>Conversion in Malaysia rose from 3.9% to 6.3%</li>
+    <li>6.4% conversion uplift across Central Europe</li>
+    <li>First online grocery shopping in several markets, launched in 12-week cycles</li>
+  </ul></div>
+  <div class="prose">
+    <h2>International grocery</h2>
+    <ul><li>Led UX/UI for responsive grocery platforms across eight international markets, including Tesco Lotus in Thailand and Kipa in Turkey</li><li>Delivered end-to-end design for web, mobile web and native apps, plus supporting fulfilment and stock systems, under 12-week launch cycles</li><li>Designed native iOS and Android shopping apps for Thailand and Malaysia, which saw high early engagement</li></ul>
+    <h2>UK grocery platform</h2>
+    <ul><li>Designed the UK Grocery iOS and Android app and led UX/UI on the redesigned tesco.com/groceries</li><li>Contributed to a major re-platforming of the full digital grocery experience</li><li>Led design on same-day delivery, Click &amp; Collect for groceries, shopping lists and shopper notes</li><li>Designed one-click basket building from frequent purchases, significantly reducing time to checkout</li></ul>
+  </div>
+  <nav class="pager" aria-label="More case studies"></nav>
+</article>
+
+<article class="case" id="iedigital" data-title="IE Digital">
+  <a class="back" href="#work">← All work</a>
+  <header><p class="label">IE Digital (Intelligent Environments)</p><h1 tabindex="-1">White-label responsive banking</h1></header>
+  <dl class="meta"><div><dt class="label">Duration</dt><dd>January – April 2013</dd></div><div><dt class="label">Output</dt><dd>Wireframes</dd></div></dl>
+  <div class="prose"><p style="margin-top:32px">Wireframes for a white-label, fully responsive banking solution designed at IE Digital.</p></div>
+  <nav class="pager" aria-label="More case studies"></nav>
+</article>
+
+<article class="case" id="o2" data-title="O2">
+  <a class="back" href="#work">← All work</a>
+  <header><p class="label">O2 · O2 Money</p><h1 tabindex="-1">Self-service, mobile apps and early mobile payments</h1></header>
+  <dl class="meta">
+    <div><dt class="label">Role</dt><dd>UX lead; later Lead UX/UI Designer &amp; IA Consultant, O2 Money</dd></div>
+    <div><dt class="label">Duration</dt><dd>August 2006 – January 2013</dd></div>
+    <div><dt class="label">Scale</dt><dd>My O2 used by 2M+ people every day</dd></div>
+  </dl>
+  <div class="prose">
+    <h2>My O2 self-service portal</h2>
+    <p>I led UX for My O2, O2’s main self-service platform, from early sketches to handover. Customers use it to manage bills, track usage and upgrade plans. It was O2’s first fully accessible platform, built to WCAG AA and strict brand standards.</p>
+    <h2>My O2 apps</h2>
+    <p>I designed across UX and UI for the iOS, Android and BlackBerry apps, keeping the experience consistent across platforms from concept to developer handoff.</p>
+    <h2>Priority Moments and other projects</h2>
+    <p>Early UX on O2 Priority Moments, a location-based offers app designed to feel relevant without being intrusive. I also shaped the O2 Healthy app and 21202, an SMS balance and allowance tool.</p>
+    <h2>O2 Money</h2>
+    <p>Leading UX/UI across mobile financial services including O2 Wallet, O2 Wi-Fi and O2 Health: requirements with BAs and solution designers, journeys, wireframes, prototypes and final UI. This included mobile payments, NFC services and location-aware features while those technologies were still emerging.</p>
+  </div>
+  <nav class="pager" aria-label="More case studies"></nav>
+</article>
+
+<article class="case" id="visa" data-title="Visa">
+  <a class="back" href="#work">← All work</a>
+  <header><p class="label">Visa · with O2</p><h1 tabindex="-1">Contactless mobile payments at London 2012</h1></header>
+  <dl class="meta"><div><dt class="label">Duration</dt><dd>August 2010 – January 2012</dd></div><div><dt class="label">Role</dt><dd>UX and app screen design</dd></div></dl>
+  <div class="prose"><p style="margin-top:32px">O2 partnered with Visa on a pilot app to test contactless mobile payments at the London 2012 Olympics, using payment terminals across the Games and Olympic Village sites. I played a key role in the user experience and designed the app screens.</p></div>
+  <nav class="pager" aria-label="More case studies"></nav>
+</article>
+
+<article class="case" id="bluebarracuda" data-title="Nectar & T-Mobile">
+  <a class="back" href="#work">← All work</a>
+  <header><p class="label">Blue Barracuda</p><h1 tabindex="-1">Nectar and T-Mobile</h1></header>
+  <dl class="meta"><div><dt class="label">Duration</dt><dd>May – July 2006</dd></div></dl>
+  <div class="prose">
+    <h2>Nectar: Summer of Fun</h2>
+    <p>Designed and built a Flash microsite for Nectar’s “Summer of Fun” summer campaign.</p>
+    <h2>T-Mobile Connect</h2>
+    <p>Designed an email template for T-Mobile Connect, a T-Mobile business partner.</p>
+  </div>
+  <nav class="pager" aria-label="More case studies"></nav>
+</article>
+
+<article class="case" id="tnl" data-title="The National Lottery (2004)">
+  <a class="back" href="#work">← All work</a>
+  <header><p class="label">The National Lottery · Camelot</p><h1 tabindex="-1">Redesigning national-lottery.co.uk</h1></header>
+  <dl class="meta">
+    <div><dt class="label">Role</dt><dd>Design lead</dd></div>
+    <div><dt class="label">Duration</dt><dd>February 2004 – May 2006</dd></div>
+    <div><dt class="label">Team</dt><dd>Up to 6 designers and 4 developers</dd></div>
+    <div><dt class="label">Budget</dt><dd>£1.4m over 12 months</dd></div>
+  </dl>
+  <div class="glance"><p class="label">Outcomes</p><ul>
+    <li>Interactive department won the 2006 NMA Effectiveness Award for Retail</li>
+    <li>Homepage and results pages each served 4M+ unique visits a week</li>
+    <li>Site rebuilt to WCAG AA accessibility standards</li>
+  </ul></div>
+  <div class="prose">
+    <p style="margin-top:8px">I was design lead on a 12-month redesign of one of Europe’s largest eCommerce sites. I was personally responsible for the homepage, results pages, registration and login, and the overall site structure.</p>
+    <h2>Dream Number and play by mobile</h2>
+    <p>I worked across the full development of Dream Number, a new game launched in July 2006 to help fund the London 2012 Olympics, including its campaign across the National Lottery and partner sites. I also played a key role in designing the play-by-mobile product.</p>
+    <h2>Other work</h2>
+    <p>New creative concepts for the site and for partner sites including MSN, AOL, Sky and NTL, interactive TV content on Sky Active and NTL Interactive, brand concepts, Flash game prototypes and animated banners.</p>
+  </div>
+  <nav class="pager" aria-label="More case studies"></nav>
+</article>
+
+<article class="case" id="three" data-title="Three">
+  <a class="back" href="#work">← All work</a>
+  <header><p class="label">Hutchison 3G · Three</p><h1 tabindex="-1">Launching the UK’s first 3G network</h1></header>
+  <dl class="meta"><div><dt class="label">Role</dt><dd>Senior designer and Flash designer/developer</dd></div><div><dt class="label">Duration</dt><dd>October 2001 – November 2003</dd></div></dl>
+  <div class="prose">
+    <p style="margin-top:32px">I joined Hutchison 3G’s Learning and Development team in its start-up phase, before it rebranded as Three and launched the UK’s first 3G network in March 2003. I was the only person in the business in this role.</p>
+    <ul><li>Created interactive training modules and a series of internal learning microsites and portals</li><li>Designed and built an internal HR portal, managed through a custom CMS I created in Flash</li><li>Designed the interactive user manuals shipped on CD-ROM with the first five 3G handsets</li><li>Produced internal signage, posters and training material</li></ul>
+  </div>
+  <nav class="pager" aria-label="More case studies"></nav>
+</article>
+
+</div>
+
+<footer>
+  <div class="wrap label"><span>© 2026 Darren Cronin</span><a href="https://www.linkedin.com/in/darren-cronin-83055b2/" target="_blank" rel="noopener">LinkedIn</a></div>
+</footer>
+
+<script>
+(function(){
+  /* ---------- routing: #<case-id> shows a case study, anything else shows home ---------- */
+  var home = document.getElementById('home');
+  var cases = Array.prototype.slice.call(document.querySelectorAll('.case'));
+  var baseTitle = 'Darren Cronin';
+  cases.forEach(function(c, i){
+    var pager = c.querySelector('.pager');
+    var prev = cases[i-1], next = cases[i+1];
+    pager.innerHTML =
+      (prev ? '<a href="#'+prev.id+'"><span class="label">← Previous</span><strong>'+prev.dataset.title.replace(/&/g,'&amp;')+'</strong></a>' : '<span class="empty"></span>') +
+      (next ? '<a href="#'+next.id+'"><span class="label">Next →</span><strong>'+next.dataset.title.replace(/&/g,'&amp;')+'</strong></a>' : '<a href="#work"><span class="label">Back to</span><strong>All work</strong></a>');
+  });
+  function route(){
+    var id = location.hash.slice(1);
+    var current = null;
+    cases.forEach(function(c){ if (c.id === id) current = c; });
+    home.hidden = !!current;
+    cases.forEach(function(c){ c.hidden = c !== current; });
+    if (current){
+      document.title = current.dataset.title + ' · ' + baseTitle;
+      window.scrollTo(0,0);
+      var h = current.querySelector('h1'); if (h) h.focus({preventScroll:true});
+    } else {
+      document.title = baseTitle;
+      var target = id && document.getElementById(id);
+      if (target) target.scrollIntoView(); else if (!id) window.scrollTo(0,0);
+      draw();
+    }
+  }
+  window.addEventListener('hashchange', route);
+
+  /* ---------- hero: tangled lines that resolve into order ---------- */
+  var cv = document.getElementById('tangle'), ctx = cv.getContext('2d');
+  var N = 22, lines = [], pointer = null;
+  var seed = 7; function rnd(){ seed = (seed*16807) % 2147483647; return seed/2147483647; }
+  for (var i=0;i<N;i++){
+    lines.push({ a:[rnd()*6.28, rnd()*6.28, rnd()*6.28], f:[1+rnd()*2.5, 3+rnd()*4, 7+rnd()*6], amp:.6+rnd()*.5 });
+  }
+  function token(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function smooth(t){ t=Math.max(0,Math.min(1,t)); return t*t*(3-2*t); }
+  function draw(){
+    if (home.hidden) return;
+    var dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    cv.width = w*dpr; cv.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,w,h);
+    var ink = token('--muted'), accent = token('--accent');
+    var pivot = pointer == null ? .55 : Math.max(.2, Math.min(.85, pointer));
+    var pad = 8, steps = Math.max(80, Math.round(w/4));
+    for (var i=0;i<N;i++){
+      var L = lines[i], target = pad + (h-2*pad) * (i/(N-1));
+      ctx.beginPath();
+      for (var s=0;s<=steps;s++){
+        var t = s/steps, x = t*w;
+        var noise = Math.sin(t*L.f[0]*6.28+L.a[0])*.5 + Math.sin(t*L.f[1]*6.28+L.a[1])*.3 + Math.sin(t*L.f[2]*6.28+L.a[2])*.2;
+        var messy = h/2 + noise * (h/2 - pad) * L.amp;
+        var k = smooth((t - (pivot-.22)) / .44);
+        var y = messy + (target - messy) * k;
+        if (s===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      var highlight = i === Math.round(N*.36);
+      ctx.strokeStyle = highlight ? accent : ink;
+      ctx.globalAlpha = highlight ? 1 : .42;
+      ctx.lineWidth = highlight ? 2 : 1;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce){
+    var raf = 0;
+    cv.addEventListener('pointermove', function(e){
+      var r = cv.getBoundingClientRect(); pointer = (e.clientX - r.left) / r.width;
+      cancelAnimationFrame(raf); raf = requestAnimationFrame(draw);
+    });
+    cv.addEventListener('pointerleave', function(){ pointer = null; cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); });
+  }
+  window.addEventListener('resize', draw);
+  try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); } catch(e){}
+  new MutationObserver(draw).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+
+  route();
+})();
+</script>
+
+</body>
+</html>

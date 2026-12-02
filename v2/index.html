@@ -245,6 +245,109 @@ footer ul{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;
 footer a{color:var(--text)}
 .vh{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important;border:0!important}
 .skip{position:absolute;left:-9999px}.skip:focus{left:0;top:0;padding:10px 15px;z-index:9;background:var(--focus)}
+/* GOV.UK Frontend 6.5.1 form components, copied from the JCS playground stylesheet */
+.govuk-list{margin:0 0 15px;padding:0;list-style:none}
+.govuk-form-group::after{content:"";display:block;clear:both}
+.govuk-form-group{margin-bottom:20px}
+@media (min-width: 40.0625em){.govuk-form-group{margin-bottom:30px}}
+.govuk-form-group .govuk-form-group:last-of-type{margin-bottom:0px}
+.govuk-form-group--error{padding-left:15px;border-left-width:5px;border-left-style:solid;border-left-color:var(--govuk-error-colour,#ca3535)}
+.govuk-form-group--error .govuk-form-group{padding:0px;border:0px}
+.govuk-error-message{font-weight:700;font-size:1.1875rem;line-height:1.31579}
+.govuk-error-message{display:block;margin-top:0px;margin-bottom:15px;clear:both;color:var(--govuk-error-colour,#ca3535)}
+.govuk-hint{font-weight:400;font-size:1.1875rem;line-height:1.31579}
+.govuk-hint{margin-bottom:15px;color:var(--govuk-secondary-text-colour,#484949)}
+.govuk-fieldset__legend + .govuk-hint{margin-top:-5px}
+.govuk-label{font-weight:400;font-size:1.1875rem;line-height:1.31579}
+.govuk-label{display:block;margin-bottom:5px;color:var(--govuk-text-colour,#0b0c0c)}
+.govuk-label--m{font-size:1.3125rem;line-height:1.19048}
+@media (min-width: 40.0625em){.govuk-label--m{font-size:1.5rem;line-height:1.25}}
+.govuk-label--s{font-weight:700}
+.govuk-textarea{font-weight:400;font-size:1.1875rem;line-height:1.25}
+.govuk-textarea{box-sizing:border-box;display:block;width:100%;min-height:40px;margin-bottom:20px}
+@media (min-width: 40.0625em){.govuk-textarea{margin-bottom:30px}}
+.govuk-textarea{padding:5px;resize:vertical;border-width:2px;border-style:solid;border-image:none;border-radius:0px;border-color:var(--govuk-input-border-colour,#0b0c0c);appearance:none}
+.govuk-textarea:focus{outline-style:solid;outline-width:3px;outline-color:var(--govuk-focus-colour,#fd0);outline-offset:0px;box-shadow:inset 0 0 0 2px var(--govuk-input-border-colour,#0b0c0c)}
+.govuk-textarea--error{border-color:var(--govuk-error-colour,#ca3535)}
+.govuk-textarea--error:focus{border-color:var(--govuk-input-border-colour,#0b0c0c)}
+.govuk-form-group .govuk-textarea{margin-bottom:0}
+.govuk-fieldset{min-width:0px;margin:0px;padding:0px;border:0px}
+.govuk-fieldset::after{content:"";display:block;clear:both}
+.govuk-fieldset__legend{font-weight:400;font-size:1.1875rem;line-height:1.31579}
+.govuk-fieldset__legend{box-sizing:border-box;display:table;max-width:100%;margin-bottom:10px;padding:0px;color:var(--govuk-text-colour,#0b0c0c);white-space:normal}
+.govuk-fieldset__legend--m{font-size:1.3125rem;line-height:1.19048}
+@media (min-width: 40.0625em){.govuk-fieldset__legend--m{font-size:1.5rem;line-height:1.25}}
+.govuk-fieldset__legend--m{font-weight:700;margin-bottom:15px}
+.govuk-fieldset__legend--s{font-weight:700}
+.govuk-checkboxes__item{display:flex;position:relative;flex-wrap:wrap;margin-bottom:10px}
+.govuk-checkboxes__item:last-child,.govuk-checkboxes__item:last-of-type{margin-bottom:0px}
+.govuk-checkboxes__input{z-index:1;width:44px;height:44px;margin:0px;opacity:0;cursor:pointer}
+.govuk-checkboxes__label{align-self:center;max-width:calc(100% - 74px);margin-bottom:0px;padding:7px 15px;cursor:pointer;touch-action:manipulation}
+.govuk-checkboxes__label::before{top:2px;left:2px;width:40px;height:40px;border:2px solid}
+.govuk-checkboxes__label::after,.govuk-checkboxes__label::before{content:"";box-sizing:border-box;position:absolute;background:transparent}
+.govuk-checkboxes__label::after{top:13px;left:10px;width:23px;height:12px;transform:rotate(-45deg);border-style:solid;border-color:transparent currentcolor currentcolor;border-image:none;border-width:0px 0px 5px 5px;opacity:0}
+.govuk-checkboxes__hint{display:block;width:100%;margin-top:-5px;padding-right:15px;padding-left:59px}
+.govuk-checkboxes__input:focus + .govuk-checkboxes__label::before{border-width:4px;outline:transparent solid 3px;outline-offset:1px}
+.govuk-checkboxes__input:focus + .govuk-checkboxes__label::before{box-shadow:0 0 0 3px var(--govuk-focus-colour,#fd0)}
+.govuk-checkboxes__input:checked + .govuk-checkboxes__label::after{opacity:1}
+.govuk-checkboxes__divider{font-weight:400;font-size:1.1875rem;line-height:1.31579}
+.govuk-checkboxes__divider{width:40px;margin-bottom:10px;color:var(--govuk-text-colour,#0b0c0c);text-align:center}
+.govuk-input{font-weight:400;font-size:1.1875rem;line-height:1.31579}
+.govuk-input{box-sizing:border-box;width:100%;height:2.5rem;margin-top:0px;padding:5px;border-width:2px;border-style:solid;border-image:none;border-radius:0px;border-color:var(--govuk-input-border-colour,#0b0c0c);appearance:none}
+.govuk-input:focus{outline-style:solid;outline-width:3px;outline-color:var(--govuk-focus-colour,#fd0);outline-offset:0px;box-shadow:inset 0 0 0 2px var(--govuk-input-border-colour,#0b0c0c)}
+.govuk-input--error{border-color:var(--govuk-error-colour,#ca3535)}
+.govuk-input--error:focus{border-color:var(--govuk-input-border-colour,#0b0c0c)}
+.govuk-input--width-20{max-width:20.5em}
+.govuk-input--width-10{max-width:11.5em}
+.govuk-input--width-4{max-width:5.5em}
+.govuk-input--width-2{max-width:2.75em}
+.govuk-date-input::after{content:"";display:block;clear:both}
+.govuk-date-input{font-size:0px}
+.govuk-date-input__item{display:inline-block;margin-right:20px;margin-bottom:0px;vertical-align:bottom}
+.govuk-date-input__label{display:block}
+.govuk-date-input__input{margin-bottom:0px}
+.govuk-error-summary{font-weight:400;font-size:1.1875rem;line-height:1.31579}
+.govuk-error-summary{padding:15px}
+@media (min-width: 40.0625em){.govuk-error-summary{padding:20px}}
+.govuk-error-summary{margin-bottom:30px}
+@media (min-width: 40.0625em){.govuk-error-summary{margin-bottom:50px}}
+.govuk-error-summary{border-width:5px;border-style:solid;border-image:none;border-color:var(--govuk-error-colour,#ca3535);color:var(--govuk-text-colour,#0b0c0c)}
+.govuk-error-summary:focus{outline-style:solid;outline-width:3px;outline-color:var(--govuk-focus-colour,#fd0)}
+.govuk-error-summary__title{font-size:1.3125rem;line-height:1.19048}
+@media (min-width: 40.0625em){.govuk-error-summary__title{font-size:1.5rem;line-height:1.25}}
+.govuk-error-summary__title{font-weight:700;margin-top:0px;margin-bottom:15px}
+@media (min-width: 40.0625em){.govuk-error-summary__title{margin-bottom:20px}}
+.govuk-error-summary__body p{margin-bottom:0px}
+.govuk-error-summary__body > :last-child{margin-bottom:5px}
+.govuk-error-summary__list,.govuk-error-summary__list li:last-child{margin-bottom:0px}
+.govuk-error-summary__list a{font-weight:700;text-decoration:underline max(1px,0.0625rem);text-underline-offset:0.1578em}
+.govuk-error-summary__list a:hover{text-decoration-thickness:max(3px,0.1875rem,0.12em);text-decoration-skip-ink:none}
+.govuk-error-summary__list a:focus{outline:transparent solid 3px;background-color:var(--govuk-focus-colour,#fd0);box-shadow:0 -2px var(--govuk-focus-colour,#fd0),0 4px var(--govuk-focus-text-colour,#0b0c0c);text-decoration:none}
+.govuk-error-summary__list a:link,.govuk-error-summary__list a:visited{color:var(--govuk-error-colour,#ca3535)}
+.govuk-error-summary__list a:hover{color:rgb(101,27,27)}
+.govuk-error-summary__list a:focus{color:var(--govuk-focus-text-colour,#0b0c0c)}
+.govuk-radios__item{display:flex;position:relative;flex-wrap:wrap;margin-bottom:10px}
+.govuk-radios__item:last-child,.govuk-radios__item:last-of-type{margin-bottom:0px}
+.govuk-radios__input{z-index:1;width:44px;height:44px;margin:0px;opacity:0;cursor:pointer}
+.govuk-radios__label{align-self:center;max-width:calc(100% - 74px);margin-bottom:0px;padding:7px 15px;cursor:pointer;touch-action:manipulation}
+.govuk-radios__label::before{content:"";box-sizing:border-box;position:absolute;top:2px;left:2px;width:40px;height:40px;border:2px solid;border-radius:50%;background:transparent}
+.govuk-radios__label::after{content:"";position:absolute;top:12px;left:12px;width:0px;height:0px;border:10px solid;border-radius:50%;opacity:0;background:currentcolor}
+.govuk-radios__hint{display:block;width:100%;margin-top:-5px;padding-right:15px;padding-left:59px}
+.govuk-radios__input:focus + .govuk-radios__label::before{border-width:4px;outline:transparent solid 3px;outline-offset:1px}
+.govuk-radios__input:focus + .govuk-radios__label::before{box-shadow:0 0 0 4px var(--govuk-focus-colour,#fd0)}
+.govuk-radios__input:checked + .govuk-radios__label::after{opacity:1}
+@media (min-width: 40.0625em){.govuk-radios--inline{display:flex;flex-wrap:wrap;align-items:flex-start}.govuk-radios--inline .govuk-radios__item{margin-right:20px}}
+.govuk-radios__divider{font-weight:400;font-size:1.1875rem;line-height:1.31579}
+.govuk-radios__divider{width:40px;margin-bottom:10px;color:var(--govuk-text-colour,#0b0c0c);text-align:center}
+.govuk-warning-text{font-weight:400;font-size:1.1875rem;line-height:1.31579}
+.govuk-warning-text{margin-bottom:20px}
+@media (min-width: 40.0625em){.govuk-warning-text{margin-bottom:30px}}
+.govuk-warning-text{font-weight:700;position:relative;padding:10px 0px}
+.govuk-warning-text__icon{box-sizing:border-box;display:inline-block;position:absolute;left:0px;min-width:35px;min-height:35px;margin-top:-7px}
+@media (min-width: 40.0625em){.govuk-warning-text__icon{margin-top:-5px}}
+.govuk-warning-text__icon{border-width:3px;border-style:solid;border-image:none;border-radius:50%;border-color:var(--govuk-text-colour,#0b0c0c);color:var(--govuk-body-background-colour,#fff);background:var(--govuk-text-colour,#0b0c0c);font-size:30px;line-height:29px;text-align:center;user-select:none;forced-color-adjust:none}
+.govuk-warning-text__text{display:block;padding-left:45px;color:var(--govuk-text-colour,#0b0c0c);font-weight:inherit}
+
 /* ---- Version 2: Jobseeker Work Profile ---- */
 .proto a{color:#fff}
 .fg{margin-bottom:30px}
@@ -530,17 +633,21 @@ function skillsCard(){
 }
 
 /* ===== Forms ===== */
-function fieldHTML(f,val,err){
- const id='f-'+f.k,em=err?`<span class="errmsg" id="${id}-error"><span class="vh">Error:</span> ${esc(err)}</span>`:'';
- const hint=f.hint?`<span class="hint" id="${id}-hint">${esc(f.hint)}</span>`:'';
+function fieldHTML(f,val,err,size){
+ const id='f-'+f.k,sz=size||'s';
+ const em=err?`<p class="govuk-error-message" id="${id}-error"><span class="vh">Error:</span> ${esc(err)}</p>`:'';
+ const hint=f.hint?`<div class="govuk-hint" id="${id}-hint">${esc(f.hint)}</div>`:'';
  const desc=[f.hint?id+'-hint':'',err?id+'-error':''].filter(Boolean).join(' ');
  const db=desc?` aria-describedby="${desc}"`:'';
- if(f.type==='text')return `<div class="fg${err?' error':''}"><label class="lbl" for="${id}">${esc(f.label)}</label>${hint}${em}<input class="inp ${f.cls||''}" id="${id}" name="${f.k}" type="text" value="${esc(val||'')}"${db}></div>`;
- if(f.type==='textarea')return `<div class="fg${err?' error':''}"><label class="lbl" for="${id}">${esc(f.label)}</label>${hint}${em}<textarea class="inp" id="${id}" name="${f.k}" rows="5"${db}>${esc(Array.isArray(val)?val.join('\n'):(val||''))}</textarea></div>`;
- if(f.type==='date'){const d=val&&val._raw?val._raw:(val||{});return `<div class="fg${err?' error':''}"><fieldset class="q" style="margin:0"${db}><legend class="lbl">${esc(f.label)}</legend>${hint}${em}<div class="date"><div><label for="${id}-m">Month</label><input class="inp" id="${id}-m" name="${f.k}-m" inputmode="numeric" value="${esc(d.m||'')}"></div><div><label for="${id}-y">Year</label><input class="inp yr" id="${id}-y" name="${f.k}-y" inputmode="numeric" value="${esc(d.y||'')}"></div></div></fieldset></div>`}
- const multi=f.type==='checkboxes',sel=multi?(val||[]):[val];
- const opt=(o,i,ex)=>`<div class="cb${multi?'':' radio'}"><input type="${multi?'checkbox':'radio'}" id="${id}-${i}" name="${f.k}" value="${esc(o)}"${sel.includes(o)?' checked':''}${ex?' data-exclusive="1"':''}><label for="${id}-${i}">${esc(o)}</label></div>`;
- return `<div class="fg${err?' error':''}"><fieldset class="q" style="margin:0"${db}><legend class="lbl">${esc(f.label)}</legend>${hint}${em}${f.opts.map((o,i)=>opt(o,i)).join('')}${f.none?`<p class="or">or</p>${opt(f.none,'none',1)}`:''}</fieldset></div>`;
+ const grp=inner=>`<div class="govuk-form-group${err?' govuk-form-group--error':''}">${inner}</div>`;
+ const width=f.cls==='w20'?' govuk-input--width-20':'';
+ if(f.type==='text')return grp(`<label class="govuk-label govuk-label--${sz}" for="${id}">${esc(f.label)}</label>${hint}${em}<input class="govuk-input${width}${err?' govuk-input--error':''}" id="${id}" name="${f.k}" type="text" value="${esc(val||'')}"${db}${f.list?` list="${f.list}" autocomplete="off"`:''}>`);
+ if(f.type==='textarea')return grp(`<label class="govuk-label govuk-label--${sz}" for="${id}">${esc(f.label)}</label>${hint}${em}<textarea class="govuk-textarea${err?' govuk-textarea--error':''}" id="${id}" name="${f.k}" rows="5"${db}>${esc(Array.isArray(val)?val.join('\n'):(val||''))}</textarea>`);
+ if(f.type==='date'){const d=val&&val._raw?val._raw:(val||{});const ec=err?' govuk-input--error':'';
+  return grp(`<fieldset class="govuk-fieldset" role="group"${db}><legend class="govuk-fieldset__legend govuk-fieldset__legend--${sz}">${esc(f.label)}</legend>${hint}${em}<div class="govuk-date-input" id="${id}"><div class="govuk-date-input__item"><div class="govuk-form-group"><label class="govuk-label govuk-date-input__label" for="${id}-m">Month</label><input class="govuk-input govuk-date-input__input govuk-input--width-2${ec}" id="${id}-m" name="${f.k}-m" type="text" inputmode="numeric" value="${esc(d.m||'')}"></div></div><div class="govuk-date-input__item"><div class="govuk-form-group"><label class="govuk-label govuk-date-input__label" for="${id}-y">Year</label><input class="govuk-input govuk-date-input__input govuk-input--width-4${ec}" id="${id}-y" name="${f.k}-y" type="text" inputmode="numeric" value="${esc(d.y||'')}"></div></div></div></fieldset>`)}
+ const multi=f.type==='checkboxes',kind=multi?'checkboxes':'radios',sel=multi?(val||[]):[val];
+ const opt=(o,i,ex)=>`<div class="govuk-${kind}__item"><input class="govuk-${kind}__input" type="${multi?'checkbox':'radio'}" id="${id}-${i}" name="${f.k}" value="${esc(o)}"${sel.includes(o)?' checked':''}${ex?' data-exclusive="1"':''}><label class="govuk-label govuk-${kind}__label" for="${id}-${i}">${esc(o)}</label></div>`;
+ return grp(`<fieldset class="govuk-fieldset"${db}><legend class="govuk-fieldset__legend govuk-fieldset__legend--${sz}">${esc(f.label)}</legend>${hint}${em}<div class="govuk-${kind}${f.inline?' govuk-radios--inline':''}">${f.opts.map((o,i)=>opt(o,i)).join('')}${f.none?`<div class="govuk-${kind}__divider">or</div>${opt(f.none,'none',1)}`:''}</div></fieldset>`);
 }
 function readForm(form,fields){const fd=new FormData(form),out={};
  for(const f of fields){
@@ -554,7 +661,7 @@ function validate(fields,v){const errs={};
   if(f.type==='date'&&v[f.k]){const r=v[f.k]._raw;if(!/^\d{4}$/.test(r.y)||(r.m&&!(+r.m>=1&&+r.m<=12)))errs[f.k]=`${f.k==='end'?'End date':'Start date'} must be a real date, for example 3 2022`}
   if(f.req&&!has(v[f.k]))errs[f.k]=f.type==='date'?`Enter when your break started`:`Enter ${f.label.toLowerCase().replace(/ \(optional\)/,'')}`;
  }return errs}
-const errSummary=(errs,fields)=>Object.keys(errs).length?`<div class="err-sum" role="alert" tabindex="-1" id="err-sum"><h2 class="m">There is a problem</h2><ul>${Object.entries(errs).map(([k,m])=>{const f=(fields||[]).find(x=>x.k===k)||{};const suf=f.type==='date'?'-m':(f.type==='radios'||f.type==='checkboxes')?'-0':'';return `<li><a href="#f-${k}" data-focus="f-${k}${suf}">${esc(m)}</a></li>`}).join('')}</ul></div>`:'';
+const errSummary=(errs,fields)=>Object.keys(errs).length?`<div class="govuk-error-summary" tabindex="-1" id="err-sum"><div role="alert"><h2 class="govuk-error-summary__title">There is a problem</h2><div class="govuk-error-summary__body"><ul class="govuk-list govuk-error-summary__list">${Object.entries(errs).map(([k,m])=>{const f=(fields||[]).find(x=>x.k===k)||{};const suf=f.type==='date'?'-m':(f.type==='radios'||f.type==='checkboxes')?'-0':'';return `<li><a href="#f-${k}" data-focus="f-${k}${suf}">${esc(m)}</a></li>`}).join('')}</ul></div></div></div>`:'';
 
 /* ===== Views ===== */
 const V={};
@@ -585,7 +692,7 @@ function skillForm(i){const s=i!=null?S.p.skills[i]:null,v=S.form||s||{},errs=S.
  const places=[...workTitles(),'Education or training','Everyday life'];
  return `${back(i!=null?'skills':'profile')}${errSummary(errs,[{k:'n',type:'text'},{k:'lvl',type:'radios'}])}<span class="cap">Your skills</span><h1 class="l">${s?'Change a skill':'Add a skill'}</h1>
  <form data-form="skill" data-i="${i!=null?i:''}" novalidate>
- <div class="fg${errs.n?' error':''}"><label class="lbl" for="f-n">Skill</label><span class="hint" id="f-n-hint">Start typing to choose from our list, for example ‘customer service’. If your skill is not listed, type it in your own words.</span>${errs.n?`<span class="errmsg" id="f-n-error"><span class="vh">Error:</span> ${esc(errs.n)}</span>`:''}<input class="inp wide" id="f-n" name="n" list="skill-list" autocomplete="off" value="${esc(v.n||'')}" aria-describedby="f-n-hint${errs.n?' f-n-error':''}"><datalist id="skill-list">${TAXONOMY.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div>
+ ${fieldHTML({k:'n',type:'text',label:'Skill',hint:'Start typing to choose from our list, for example ‘customer service’. If your skill is not listed, type it in your own words.',list:'skill-list'},v.n,errs.n)}<datalist id="skill-list">${TAXONOMY.map(t=>`<option value="${esc(t)}">`).join('')}</datalist>
  ${fieldHTML({k:'lvl',type:'radios',label:'How good are you at this?',opts:SKILL_LEVELS},v.lvl,errs.lvl)}
  ${fieldHTML({k:'from',type:'checkboxes',label:'Where did you get this skill? (optional)',hint:'Select all that apply.',opts:places},v.from)}
  <div class="btngroup"><button class="btn" type="submit">Save skill</button>${s?`<button class="linkbtn" type="button" data-act="remove-skill" data-i="${i}">Remove this skill</button>`:''}</div></form>`;
@@ -602,15 +709,15 @@ function itemForm(id,i){const s=SECTIONS[id],it=i!=null?S.p[id][i]:null,v=S.form
  <form data-form="item" data-id="${id}" data-i="${i!=null?i:''}" novalidate>${s.fields.map(f=>fieldHTML(f,v[f.k],errs[f.k])).join('')}<button class="btn" type="submit">Save ${s.item}</button></form>`}
 function removeView(id,i){const s=SECTIONS[id],it=S.p[id][i];if(!it)return V['not-built']();
  return `${back('profile','Back to your work profile')}<span class="cap">${esc(s.title)}</span><h1 class="l">Are you sure you want to remove ‘${esc(s.head(it))}’?</h1>
- ${s.src==='Build a CV'?`<div class="warn"><span aria-hidden="true">!</span><span class="vh">Warning</span>This will also remove it from any CVs you make in future. CVs you have already downloaded will not change.</div>`:''}
+ ${s.src==='Build a CV'?`<div class="govuk-warning-text"><span class="govuk-warning-text__icon" aria-hidden="true">!</span><strong class="govuk-warning-text__text"><span class="vh">Warning</span>This will also remove it from any CVs you make in future. CVs you have already downloaded will not change.</strong></div>`:''}
  <div class="btngroup"><button class="btn" style="background:var(--error);box-shadow:0 2px 0 #651b1b" data-act="remove-item" data-id="${id}" data-i="${i}">Yes, remove it</button><a href="#profile">No, keep it</a></div>`}
 V.sharing=()=>{const sh=S.share;
  return `${back('profile','Back to your work profile')}${banner()}<span class="cap">Your work profile</span><h1 class="l">Who can see your profile</h1>
  <p>Work hub tools like Build a CV and Find a job always use your profile, so you don’t have to type things again. You choose who else can see it.</p>
  <form data-form="sharing" novalidate>
- ${fieldHTML({k:'ai',type:'radios',label:'Can the AI work assistant use your profile?',hint:'It will use your goals, skills and experience to give better answers. It will not see things that affect your work unless you share them below.',opts:['Yes','No']},sh.ai)}
- ${fieldHTML({k:'adviser',type:'checkboxes',label:'What can your work coach or careers adviser see?',hint:'They can only see what you select. They can view it, but not change it.',opts:GROUPS.map(g=>g.h)},sh.adviser)}
- ${fieldHTML({k:'stats',type:'radios',label:'Can we use your profile to improve employment support?',hint:'We remove your name and contact details, then combine your information with other people’s to understand skills and jobs in different areas. Nobody can identify you from these statistics.',opts:['Yes','No']},sh.stats)}
+ ${fieldHTML({k:'ai',type:'radios',inline:true,label:'Can the AI work assistant use your profile?',hint:'It will use your goals, skills and experience to give better answers. It will not see things that affect your work unless you share them below.',opts:['Yes','No']},sh.ai,null,'m')}
+ ${fieldHTML({k:'adviser',type:'checkboxes',label:'What can your work coach or careers adviser see?',hint:'They can only see what you select. They can view it, but not change it.',opts:GROUPS.map(g=>g.h)},sh.adviser,null,'m')}
+ ${fieldHTML({k:'stats',type:'radios',inline:true,label:'Can we use your profile to improve employment support?',hint:'We remove your name and contact details, then combine your information with other people’s to understand skills and jobs in different areas. Nobody can identify you from these statistics.',opts:['Yes','No']},sh.stats,null,'m')}
  <button class="btn" type="submit">Save sharing choices</button></form>
  <details class="det"><summary>What about employers?</summary><div class="body"><p class="small">Employers never see your profile. If you apply for a job, you choose which CV to send.</p></div></details>`};
 V['next-steps']=()=>`${back('profile','Back to your work profile')}<span class="cap">Next steps</span><h1 class="l">Next steps tool</h1><div class="inset"><p>The Next steps tool is not part of this prototype.</p><p>In the real service it would read your goals, skills and experience from your profile and suggest jobs, courses and support. You would not need to answer the same questions again.</p></div><a class="btn" href="#profile">Back to your work profile</a>`;

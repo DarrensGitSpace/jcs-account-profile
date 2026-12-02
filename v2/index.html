@@ -391,16 +391,20 @@ textarea.inp{height:auto;min-height:7.5rem;width:100%;max-width:100%;resize:vert
 .meta{font-size:1rem;color:var(--sec)}
 .group-h{margin-top:45px}
 .group-h:first-of-type{margin-top:10px}
-.onpage{list-style:none;padding:0;margin:0 0 30px;display:flex;flex-wrap:wrap;gap:8px 25px;font-size:1rem}
+.contents{margin:0 0 30px}
+.contents h2{margin:0 0 10px}
+.contents ol{list-style:none;margin:0;padding:0}
+.contents li{position:relative;padding:0 0 0 25px;margin:0 0 5px;font-size:1rem;line-height:1.25}
+@media(min-width:40.0625em){.contents li{font-size:1.1875rem;line-height:1.31579;margin-bottom:5px}}
+.contents li::before{content:"—";position:absolute;left:0;width:20px;overflow:hidden;color:var(--text)}
 /* chips */
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0 15px}
-.chip{background:var(--pale);color:#0f385c;padding:5px 12px;border-radius:18px;font-size:1rem;line-height:1.25}
-.chip small{display:block;font-size:.8125rem;color:#2f4f6b}
-.chip.unmatched{background:#fff;box-shadow:inset 0 0 0 1px var(--surfaceb)}
-.sugg{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:10px 0 20px}
-.sugg button{font:inherit;font-size:1rem;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:2px solid var(--link);border-radius:18px;background:#fff;color:var(--link);cursor:pointer}
-.sugg button:hover{background:var(--surface)}
-.sugg button:focus{outline:3px solid transparent;background:var(--focus);color:var(--text);border-color:var(--text)}
+.chip,.sugg button{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;background:#fff;color:#0f385c;border:2px solid var(--brand);border-radius:22px;padding:6px 14px;font:inherit;font-size:1rem;line-height:1.25}
+.chip small{display:block;font-size:.8125rem;color:var(--sec)}
+.sugg{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:10px 0 20px}
+.sugg button{flex-direction:row;align-items:center;gap:6px;color:var(--link);cursor:pointer}
+.sugg button:hover{background:var(--surface);color:var(--linkh)}
+.sugg button:focus{outline:3px solid transparent;background:var(--focus);color:var(--text);border-color:var(--text);box-shadow:0 0 0 2px var(--text)}
 .sugg .plus{font-weight:700;font-size:1.125rem;line-height:1}
 /* next steps prompt */
 .npanel h2+p{margin-bottom:20px}
@@ -627,7 +631,7 @@ function emptyText(id){return ({
 function skillsCard(){
  const sk=S.p.skills,filled=sk.length>0,sug=skillSuggestions();
  const acts=filled?`<li><a href="#skills">Manage<span class="vh"> skills</span></a></li><li><a href="#add-skill">Add<span class="vh"> a skill</span></a></li>`:`<li><a href="#add-skill">Add<span class="vh"> a skill</span></a></li>`;
- const body=filled?`<ul class="chips">${sk.map(s=>`<li class="chip${s.unmatched?' unmatched':''}">${esc(s.n)}<small>${esc(s.lvl)}</small></li>`).join('')}</ul>${sug.length?`<p class="meta">We think you might also have ${sug.length} skill${sug.length>1?'s':''} from your work history. <a href="#skills">Review suggested skills</a></p>`:''}`
+ const body=filled?`<ul class="chips">${sk.map(s=>`<li class="chip">${esc(s.n)}<small>${esc(s.lvl)}${s.unmatched?' · not yet matched':''}</small></li>`).join('')}</ul>${sug.length?`<p class="meta">We think you might also have ${sug.length} skill${sug.length>1?'s':''} from your work history. <a href="#skills">Review suggested skills</a></p>`:''}`
   :`<p class="notadded">You have not added any skills yet. Skills help us suggest jobs that match what you can do, not just your past job titles.</p>${sug.length?`<p><a href="#skills">See ${sug.length} skills you might have, based on your work history</a></p>`:`<p><a href="#add-skill">Add your first skill</a> or <a href="#next-steps">find your skills with the AI work assistant</a></p>`}`;
  return `<section class="scard" id="card-skills" aria-labelledby="h-skills"><div class="scard-h"><h3 id="h-skills">Skills</h3><ul class="scard-acts">${acts}</ul></div><div class="scard-b pad">${body}</div></section>`;
 }
@@ -676,7 +680,7 @@ V.profile=()=>{
  ${ups.length?`<div class="updates"><h2 class="m">Updates to check</h2><p class="meta">Other Work hub tools noticed new information. We only add it to your profile if you say so.</p>${ups.map(u=>`<div class="upd"><div><p>${esc(u.text)}</p><p class="meta">From ${esc(u.from)}</p></div><div class="btngroup"><button class="btn sec" data-act="apply" data-id="${u.id}">${esc(u.btn)}</button><button class="linkbtn" data-act="dismiss" data-id="${u.id}">Dismiss<span class="vh">: ${esc(u.text)}</span></button></div></div>`).join('')}</div>`:''}
  <div class="npanel"><svg class="ico" width="56" height="46" viewBox="0 0 106 86" fill="none" aria-hidden="true" focusable="false"><path d="M68.7 51.9C72 33 59.4 15.1 40.5 11.9 21.7 8.6 3.8 21.3.5 40.1-2.7 59 9.9 76.9 28.7 80.1 47.6 83.4 65.5 70.7 68.7 51.9Z" fill="#fff"/><path d="M72.1 75.7c-.8 1.1-2.3 1.7-3.8 1.5l-27-5.6c-1.8-3.9 14.6-25.7 19.9-25 3.9 8.5 7.9 17.1 11.6 25.7.3 1.2 0 2.5-.7 3.4Z" fill="#fff"/><circle cx="19.3" cy="46.7" r="5.6" fill="#1d70b8"/><circle cx="34.7" cy="46.7" r="5.6" fill="#1d70b8"/><circle cx="50.1" cy="46.7" r="5.6" fill="#1d70b8"/><path d="M84.2 16c.3-.8 1.5-.8 1.8 0l1.7 5c.7 2.2 2.5 3.9 4.7 4.7l4.9 1.6c.8.3.8 1.5 0 1.8l-4.9 1.6c-2.2.7-4 2.5-4.7 4.7L86 40.4c-.3.8-1.5.8-1.8 0l-1.6-5c-.7-2.2-2.5-3.9-4.7-4.7L73 29.1c-.8-.3-.8-1.5 0-1.8l5-1.6c2.2-.7 3.9-2.5 4.7-4.7L84.2 16Z" fill="#ffaf4a"/></svg>
  <div><h2 class="m">Not sure what to do next?</h2><p>The Next steps tool uses your profile to suggest jobs, training and support that could suit you.${done<4?' The more you add, the better the suggestions.':''}</p><a class="btn inv start" href="#next-steps">Get your next steps ${START}</a></div></div>
- <nav aria-label="On this page"><h2 class="s" style="margin-bottom:8px">On this page</h2><ul class="onpage">${GROUPS.map(g=>`<li><a href="#${g.id}" data-scroll="${g.id}">${g.h}</a></li>`).join('')}</ul></nav>
+ <nav class="contents" aria-label="Contents"><h2 class="s">Contents</h2><ol>${GROUPS.map(g=>`<li><a href="#${g.id}" data-scroll="${g.id}">${g.h}</a></li>`).join('')}</ol></nav>
  ${GROUPS.map(g=>`<h2 class="m group-h" id="${g.id}" tabindex="-1">${g.h}</h2>${g.ids.map(card).join('')}`).join('')}`;
 };
 V.skills=()=>{const sk=S.p.skills,sug=skillSuggestions();

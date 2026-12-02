@@ -463,7 +463,18 @@ button, input, select, textarea { font-family: inherit; }
 .workhub-tile__value{overflow-wrap:anywhere}
 .workhub-tile__empty{color:var(--govuk-secondary-text-colour,#484949)}
 .workhub-section-header__meta{flex-basis:100%;margin:5px 0 0;color:var(--govuk-secondary-text-colour,#484949)}
-.workhub-skills__item small{display:block;font-size:14px;color:var(--govuk-secondary-text-colour,#484949)}
+.workhub-skills__item.govuk-body{display:inline-flex;flex-direction:column;justify-content:center;min-height:44px;margin:0;padding:6px 14px;background:#fff;color:#0f385c;border:2px solid var(--govuk-brand-colour,#1d70b8);border-radius:22px;font-size:16px;line-height:1.25}
+.workhub-skills{gap:8px}
+.workhub-skills__item small{display:block;font-size:13px;color:var(--govuk-secondary-text-colour,#484949)}
+.workhub-milestones{gap:4px;align-items:flex-start}
+.workhub-milestone{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.workhub-milestone__name{font-family:"GDS Transport",arial,sans-serif;font-size:13px;line-height:1.2;font-weight:700;color:#0b0c0c}
+.workhub-milestone--locked .workhub-milestone__name{font-weight:400;color:var(--govuk-secondary-text-colour,#484949)}
+.workhub-job{padding:20px 0;border-bottom:1px solid var(--govuk-border-colour,#cecece)}
+.workhub-job:first-of-type{border-top:1px solid var(--govuk-border-colour,#cecece)}
+.workhub-why{list-style:none;margin:0 0 15px;padding:0}
+.workhub-why li{position:relative;padding-left:28px;margin-bottom:5px}
+.workhub-why li svg{position:absolute;left:0;top:3px}
 .workhub-suggestion + .workhub-suggestion{margin-top:15px}
 .workhub-suggestion .govuk-button{margin-bottom:0}
 .workhub-suggestion__actions{font-size:19px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:10px}
@@ -473,6 +484,15 @@ button, input, select, textarea { font-family: inherit; }
 .workhub-nextsteps svg{display:block;margin-bottom:10px}
 .workhub-nextsteps .govuk-button{margin-bottom:0;width:100%}
 .workhub-week__label{font-family:"GDS Transport",arial,sans-serif}
+
+/* HMRC timeline pattern (design.tax.service.gov.uk/hmrc-design-patterns/timeline) */
+.hmrc-timeline{margin:0 0 20px;padding:0;list-style:none;border-left:5px solid #1d70b8}
+.hmrc-timeline__event{position:relative;margin:0;padding:0 0 25px 20px}
+.hmrc-timeline__event:last-child{padding-bottom:0}
+.hmrc-timeline__event-title{font-family:inherit;font-size:19px;line-height:1.3157894737;font-weight:700;color:#0b0c0c;margin:0;padding-top:0}
+.hmrc-timeline__event-title::before{content:"";position:absolute;top:10px;left:0;width:15px;height:5px;background:#1d70b8}
+.hmrc-timeline__event-meta{display:block;font-size:16px;line-height:1.25;color:#484949;margin:5px 0 10px}
+.hmrc-timeline__event-content .govuk-body:last-child{margin-bottom:0}
 .workhub-timeline__actions{display:flex;gap:20px}
 .workhub-timeline__actions .govuk-link{font-size:16px}
 .v3-linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--govuk-link-colour,#1a65a6);text-decoration:underline;text-decoration-thickness:max(1px,.0625rem);text-underline-offset:.1578em;cursor:pointer}
@@ -767,8 +787,10 @@ const MS_ICON={doc:'<rect x="50" y="25" width="20" height="26" rx="2" fill="none
  star:'<path d="M60 24l4.1 8.4 9.2 1.3-6.7 6.5 1.6 9.2L60 45l-8.2 4.4 1.6-9.2-6.7-6.5 9.2-1.3z" fill="#ffdd00"/>',
  flag:'<rect x="53" y="23" width="3.5" height="30" rx="1.5" fill="#ffffff"/><path d="M56.5 25 L72 31 L56.5 37 Z" fill="#ffdd00"/>',
  person:'<circle cx="60" cy="33" r="7" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M48 50c2-7 7-10 12-10s10 3 12 10" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>'};
-const milestone=(k,on,label)=>on?`<li><svg viewBox="0 0 120 100" width="60" height="50" aria-hidden="true" focusable="false"><ellipse cx="60" cy="80" rx="44" ry="14" fill="#9cc3e6"/><rect x="16" y="72" width="88" height="8" fill="#9cc3e6"/><ellipse cx="60" cy="72" rx="44" ry="14" fill="#d2e2f1"/><circle cx="60" cy="38" r="28" fill="#1d70b8"/>${MS_ICON[k]}</svg>${VH(label)}</li>`
- :`<li><svg viewBox="0 0 120 100" width="60" height="50" aria-hidden="true" focusable="false"><ellipse cx="60" cy="80" rx="44" ry="14" fill="#dddddd"/><rect x="16" y="72" width="88" height="8" fill="#dddddd"/><ellipse cx="60" cy="72" rx="44" ry="14" fill="#f3f2f1"/><circle cx="60" cy="38" r="27" fill="#ffffff" stroke="#8a8a8a" stroke-width="2" stroke-dasharray="5 5"/><rect x="51" y="37" width="18" height="14" rx="2" fill="none" stroke="#6f777b" stroke-width="2.5"/><path d="M54 37v-4a6 6 0 0 1 12 0v4" fill="none" stroke="#6f777b" stroke-width="2.5"/></svg>${VH(label+': not reached yet')}</li>`;
+const BSHAPE='M32 3l7 4.5 8.3-.4 3.9 7.3 7.3 3.9-.4 8.3L62.6 32l-4.5 7 .4 8.3-7.3 3.9-3.9 7.3-8.3-.4L32 61l-7-4.5-8.3.4-3.9-7.3-7.3-3.9.4-8.3L1.4 32l4.5-7-.4-8.3 7.3-3.9 3.9-7.3 8.3.4z';
+const BICON={case:'M4 8h16v11H4zM9 8V5.5h6V8M4 13h16',star:'M12 4l2.5 5.1 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z',target:'M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z',tick:'M5.5 12.5l4.5 4.5 8.5-9.5'};
+const badge=(k,c,on,sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"${on?' class="workhub-pop"':''}><path d="${BSHAPE}" fill="${on?c:'#f3f2f1'}"${on?'':' stroke="#b1b4b6" stroke-width="2" stroke-dasharray="4 3"'}/><circle cx="32" cy="32" r="20" fill="none" stroke="${on?'#ffffff':'#b1b4b6'}"${on?' stroke-opacity="0.45"':''} stroke-width="1.5"/><g transform="translate(20 20)" fill="none" stroke="${on?'#ffffff':'#929191'}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="${BICON[k]}"/></g></svg>`;
+const milestone=(k,c,on,name,how)=>`<li class="workhub-milestone${on?'':' workhub-milestone--locked'}">${badge(k,c,on,52)}<span class="workhub-milestone__name">${esc(name)}</span>${VH(on?': earned':`: not earned yet. ${how}`)}</li>`;
 const HERO_ART=`<svg viewBox="0 0 360 240" aria-hidden="true" focusable="false"><ellipse cx="62" cy="214" rx="34" ry="12" fill="#9cc3e6"/><rect x="28" y="206" width="68" height="8" fill="#9cc3e6"/><ellipse cx="62" cy="206" rx="34" ry="12" fill="#d2e2f1"/><ellipse cx="190" cy="206" rx="118" ry="26" fill="#081a2c"/><rect x="72" y="190" width="236" height="16" fill="#081a2c"/><ellipse cx="190" cy="190" rx="118" ry="26" fill="#0f2a45"/><rect x="132" y="36" width="116" height="148" rx="6" fill="#ffffff"/><rect x="132" y="36" width="116" height="30" rx="6" fill="#d2e2f1"/><rect x="132" y="56" width="116" height="10" fill="#d2e2f1"/><circle cx="156" cy="90" r="13" fill="#9cc3e6"/><rect x="176" y="83" width="54" height="6" rx="3" fill="#0f2a45"/><rect x="176" y="95" width="36" height="6" rx="3" fill="#9cc3e6"/><rect x="148" y="120" width="84" height="6" rx="3" fill="#d2e2f1"/><rect x="148" y="134" width="72" height="6" rx="3" fill="#d2e2f1"/><rect x="148" y="148" width="80" height="6" rx="3" fill="#d2e2f1"/><rect x="148" y="162" width="52" height="6" rx="3" fill="#d2e2f1"/><circle cx="246" cy="44" r="22" fill="#27d2ef"/><path d="M235 44 l7.5 7.5 l15 -15" fill="none" stroke="#0f2a45" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -14 C2.8 -2.8 2.8 -2.8 14 0 C2.8 2.8 2.8 2.8 0 14 C-2.8 2.8 -2.8 2.8 -14 0 C-2.8 -2.8 -2.8 -2.8 0 -14Z" fill="#ffffff" transform="translate(96 70)"/><path d="M0 -14 C2.8 -2.8 2.8 -2.8 14 0 C2.8 2.8 2.8 2.8 0 14 C-2.8 2.8 -2.8 2.8 -14 0 C-2.8 -2.8 -2.8 -2.8 0 -14Z" fill="#ffffff" transform="translate(292 112) scale(0.6)"/><path d="M0 -14 C2.8 -2.8 2.8 -2.8 14 0 C2.8 2.8 2.8 2.8 0 14 C-2.8 2.8 -2.8 2.8 -14 0 C-2.8 -2.8 -2.8 -2.8 0 -14Z" fill="#ffdd00" transform="translate(304 28) scale(0.8)"/><path d="M0 -14 C2.8 -2.8 2.8 -2.8 14 0 C2.8 2.8 2.8 2.8 0 14 C-2.8 2.8 -2.8 2.8 -14 0 C-2.8 -2.8 -2.8 -2.8 0 -14Z" fill="#9cc3e6" transform="translate(86 148) scale(0.5)"/></svg>`;
 const FLAG_ART=`<svg class="workhub-next-action__illustration" viewBox="0 0 120 110" width="120" height="110" aria-hidden="true" focusable="false"><ellipse cx="60" cy="92" rx="50" ry="16" fill="#1d70b8"/><rect x="10" y="82" width="100" height="10" fill="#1d70b8"/><ellipse cx="60" cy="82" rx="50" ry="16" fill="#afdaff"/><rect x="56" y="14" width="7" height="70" rx="3.5" fill="#0f2a45"/><path d="M63 17 L100 31 L63 45 Z" fill="#ffdd00" stroke="#ffdd00" stroke-width="4" stroke-linejoin="round"/></svg>`;
 const SPARK=`<svg class="workhub-suggestion__icon" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><path d="M14 0 C15.4 9.8 18.2 12.6 28 14 C18.2 15.4 15.4 18.2 14 28 C12.6 18.2 9.8 15.4 0 14 C9.8 12.6 12.6 9.8 14 0Z" fill="#ffdd00" stroke="#0f2a45" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
@@ -784,7 +806,8 @@ function tile(k,label,value,href,linkText,hidden){
 const val=(id,k)=>{const v=S.p[id];if(!v||!has(v[k]))return '';return Array.isArray(v[k])?esc(v[k].join(', ')):esc(v[k])};
 function timeline(id){const s=SECTIONS[id],items=S.p[id];
  if(!items.length)return `<p class="govuk-body">${({work:'You have not added any jobs yet. Jobs you add here or in Build a CV appear in both.',volunteering:'You have not added any volunteering. It counts as experience.',breaks:'You only need to add a career break if you want to explain a gap.'})[id]}</p>`;
- return `<ol class="workhub-timeline">${items.map((it,i)=>`<li class="workhub-timeline__item">${DISC(i===0?'workhub-disc--active':'workhub-disc--past')}<h3 class="govuk-heading-s govuk-!-margin-bottom-1">${esc(s.head(it))}</h3>${s.sub&&s.sub(it)?`<p class="govuk-body govuk-!-margin-bottom-1">${esc(s.sub(it))}</p>`:''}${s.dates(it)?`<p class="govuk-body-s workhub-timeline__dates govuk-!-margin-bottom-2">${esc(s.dates(it))}</p>`:''}${s.body&&s.body(it)?`<p class="govuk-body-s govuk-!-margin-bottom-2">${esc(s.body(it))}</p>`:''}<p class="govuk-body-s workhub-timeline__actions govuk-!-margin-bottom-0"><a class="govuk-link" href="#edit-${id}-${i}">Change${VH(' '+s.head(it))}</a><a class="govuk-link" href="#remove-${id}-${i}">Remove${VH(' '+s.head(it))}</a></p></li>`).join('')}</ol>`}
+ const iso=it=>it.start&&it.start.y?`${it.start.y}${it.start.m?'-'+String(it.start.m).padStart(2,'0'):''}`:'';
+ return `<ol class="hmrc-timeline">${items.map((it,i)=>`<li class="hmrc-timeline__event"><h3 class="hmrc-timeline__event-title">${esc(s.head(it))}</h3>${s.dates(it)?`<time class="hmrc-timeline__event-meta"${iso(it)?` datetime="${iso(it)}"`:''}>${esc(s.dates(it))}</time>`:''}<div class="hmrc-timeline__event-content">${s.sub&&s.sub(it)?`<p class="govuk-body govuk-!-margin-bottom-2">${esc(s.sub(it))}</p>`:''}${s.body&&s.body(it)?`<p class="govuk-body govuk-!-margin-bottom-2">${esc(s.body(it))}</p>`:''}<p class="govuk-body workhub-timeline__actions"><a class="govuk-link" href="#edit-${id}-${i}">Change${VH(' '+s.head(it))}</a><a class="govuk-link" href="#remove-${id}-${i}">Remove${VH(' '+s.head(it))}</a></p></div></li>`).join('')}</ol>`}
 const listSummary=id=>{const l=S.p[id];if(!l.length)return '';const s=SECTIONS[id];return `${esc(s.head(l[0]))}${l.length>1?` <span class="govuk-!-font-weight-regular">and ${l.length-1} more</span>`:''}`};
 
 /* ---- Views ---- */
@@ -794,12 +817,12 @@ function hero(){const st=strength(),m=matches(),g=S.p.goals,town=S.p.location&&S
  return `<section class="workhub-profile-hero" aria-label="Your profile summary"><div class="govuk-width-container workhub-profile-hero__inner"><div class="workhub-profile-hero__main">
  <span class="govuk-caption-l workhub-profile-hero__caption">Your work profile</span>
  <h1 class="govuk-heading-xl workhub-profile-hero__heading">Alex Morgan</h1>
- <p class="govuk-body workhub-profile-hero__text">${line}. <a class="govuk-link govuk-link--inverse" href="#not-built">Change your details</a></p>
+ <p class="govuk-body workhub-profile-hero__text">${line}. <a class="govuk-link govuk-link--inverse" href="#your-details">Change your details</a></p>
  <div class="workhub-strength"${S.progress?'':' hidden'}>
   <h2 class="govuk-heading-s workhub-strength__label">Profile strength</h2>
   <p class="workhub-strength__score"><span class="workhub-strength__number">${st}</span><span class="workhub-strength__total">out of 100</span></p>
   <div class="workhub-strength__meter" role="progressbar" aria-label="Profile strength" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${st}" style="--workhub-strength: ${st}%"><div class="workhub-strength__fill"></div><div class="workhub-strength__dot"></div></div>
-  <p class="govuk-body workhub-profile-hero__text">${m?`${m} new job${m>1?'s':''} match your profile this week.<br><a class="govuk-link govuk-link--inverse" href="#not-built">See matching jobs</a>`:'Add your goals and experience and we’ll start matching you to jobs.'}</p>
+  <p class="govuk-body workhub-profile-hero__text">${m?`${m} new job${m>1?'s':''} match your profile this week.<br><a class="govuk-link govuk-link--inverse" href="#matching-jobs">See matching jobs</a>`:'Add your goals and experience and we’ll start matching you to jobs.'}</p>
  </div></div><div class="workhub-profile-hero__illustration">${HERO_ART}</div></div></section>`}
 V.profile=()=>{
  const next=STEPS.find(s=>!s.done()),ups=S.p.updates,sug=skillSuggestions();
@@ -837,9 +860,9 @@ V.profile=()=>{
  const today=2,acts=S.mode==='filled'?[0,1]:[],actions=Math.min(3,acts.length+S.saves);
  const days=['M','T','W','T','F','S','S'];
  const week=`<h2 class="govuk-heading-s govuk-!-margin-bottom-3" id="week-heading">This week</h2><ul class="workhub-week" aria-hidden="true">${days.map((d,i)=>`<li class="workhub-week__day${i===today?' workhub-week__day--today':''}">${WEEKDISC(acts.includes(i)||(i===today&&S.saves>0))}<span class="govuk-body-s govuk-!-margin-bottom-0 workhub-week__label">${d}</span></li>`).join('')}</ul><p class="govuk-body-s govuk-!-margin-bottom-0">${actions>=3?'You have met your goal of 3 actions this week.':`You have done ${actions} of 3 actions this week.`}</p>`;
- const MS=[['doc',S.p.work.length>0,'Work history added'],['star',sk.length>=5,'5 skills listed'],['flag',filledSection('goals'),'Career goal set'],['person',strength()>=80,'Profile strength 80 or more']];
- const reached=MS.filter(m=>m[1]).length;
- const progress=`<section class="workhub-progress-panel" aria-labelledby="week-heading"${S.progress?'':' hidden'}>${week}<hr class="workhub-progress-panel__divider"><h2 class="govuk-heading-s govuk-!-margin-bottom-3">Milestones</h2><p class="govuk-body-s govuk-!-margin-bottom-2">${reached} of ${MS.length} reached</p><ul class="workhub-milestones">${MS.map(m=>milestone(m[0],m[1],m[2])).join('')}</ul></section>`;
+ const MS=[['case','#1d70b8',S.p.work.length>0,'Track record','Add your work history'],['star','#1d70b8',sk.length>=5,'Skills spotted','Add 5 or more skills'],['target','#1d70b8',filledSection('goals'),'Know what you want','Add your career goal'],['tick','#0f7a52',strength()>=80,'Profile complete','Reach a profile strength of 80']];
+ const reached=MS.filter(m=>m[2]).length;
+ const progress=`<section class="workhub-progress-panel" aria-labelledby="week-heading"${S.progress?'':' hidden'}>${week}<hr class="workhub-progress-panel__divider"><h2 class="govuk-heading-s govuk-!-margin-bottom-3">Milestones</h2><p class="govuk-body-s govuk-!-margin-bottom-2">${reached} of ${MS.length} reached</p><ul class="workhub-milestones">${MS.map(m=>milestone(...m)).join('')}</ul></section>`;
  const nextsteps=`<section class="workhub-progress-panel" aria-labelledby="ns-heading"><div class="workhub-nextsteps">${CHAT_ART}<div><h2 class="govuk-heading-s govuk-!-margin-bottom-2" id="ns-heading">Not sure what to do next?</h2><p class="govuk-body-s">The Next steps tool uses your profile to suggest jobs, training and support that could suit you.</p><a href="#next-steps" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">Get your next steps</a></div></div></section>`;
  const sh=S.share;
  const sharing=`<section class="workhub-progress-panel" aria-labelledby="share-heading"><h2 class="govuk-heading-s govuk-!-margin-bottom-2" id="share-heading">Who can see your profile</h2><ul class="govuk-list govuk-body-s"><li>AI work assistant: <strong>${sh.ai==='Yes'?'can use it':'cannot use it'}</strong></li><li>Work coach or careers adviser: <strong>${sh.adviser.length} of ${GROUPS.length} sections</strong></li><li>Anonymous statistics: <strong>${sh.stats==='Yes'?'included':'not included'}</strong></li></ul><p class="govuk-body-s govuk-!-margin-bottom-0"><a class="govuk-link" href="#sharing">Change who can see it</a></p></section>`;
@@ -891,13 +914,56 @@ V.sharing=()=>{const sh=S.share;
  <details class="govuk-details"><summary class="govuk-details__summary"><span class="govuk-details__summary-text">What about employers?</span></summary><div class="govuk-details__text">Employers never see your profile. If you apply for a job, you choose which CV to send.</div></details>`)};
 V['next-steps']=()=>back('profile','Back to your work profile')+twoThirds(`<span class="govuk-caption-l">Next steps</span><h1 class="govuk-heading-l">Next steps tool</h1><div class="govuk-inset-text">The Next steps tool is not part of this prototype. In the real service it would read your goals, skills and experience from your profile and suggest jobs, courses and support, without asking the same questions again.</div><a href="#profile" role="button" class="govuk-button" data-module="govuk-button">Back to your work profile</a>`);
 V.download=()=>back('profile','Back to your work profile')+twoThirds(`<span class="govuk-caption-l">Your work profile</span><h1 class="govuk-heading-l">Download your profile</h1><p class="govuk-body">Download everything in your work profile as a PDF, for example to take to an appointment.</p><div class="govuk-inset-text">Downloading is not part of this prototype.</div>`);
+
+/* ---- Dummy pages: your details, matching jobs ---- */
+V['your-details']=()=>{const loc=S.p.location||{},g=S.p.goals;
+ const row=(k,v,href,act)=>`<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">${k}</dt><dd class="govuk-summary-list__value">${v}</dd>${href?`<dd class="govuk-summary-list__actions"><a class="govuk-link" href="#${href}">${act||'Change'}${VH(' '+k.toLowerCase())}</a></dd>`:''}</div>`;
+ return back('profile','Back to your work profile')+banner()+twoThirds(`<span class="govuk-caption-l">Your account</span><h1 class="govuk-heading-l">Your details</h1>
+ <div class="govuk-summary-card"><div class="govuk-summary-card__title-wrapper"><h2 class="govuk-summary-card__title">From your GOV.UK One Login</h2><ul class="govuk-summary-card__actions"><li class="govuk-summary-card__action"><a class="govuk-link" href="#not-built">Change in GOV.UK One Login${VH(' your name, email and phone number')}</a></li></ul></div><div class="govuk-summary-card__content"><dl class="govuk-summary-list">
+ ${row('Name','Alex Morgan')}${row('Email address','alex.morgan@example.com')}${row('Phone number','07700 900 123')}</dl></div></div>
+ <p class="govuk-body">Your name, email address and phone number come from your GOV.UK One Login, so you only have to keep them up to date in one place.</p>
+ <div class="govuk-summary-card"><div class="govuk-summary-card__title-wrapper"><h2 class="govuk-summary-card__title">Shown at the top of your profile</h2></div><div class="govuk-summary-card__content"><dl class="govuk-summary-list">
+ ${row('What you want to do next',g&&g.role?esc(g.role):'<span class="workhub-tile__empty">Not added yet</span>','edit-goals',g&&g.role?'Change':'Add')}
+ ${row('Town or city',loc.town?esc(loc.town):'<span class="workhub-tile__empty">Not added yet</span>','edit-location',loc.town?'Change':'Add')}</dl></div></div>
+ <div class="govuk-summary-card"><div class="govuk-summary-card__title-wrapper"><h2 class="govuk-summary-card__title">How we contact you</h2></div><div class="govuk-summary-card__content"><dl class="govuk-summary-list">
+ ${row('Messages about jobs','Email, once a week','not-built')}${row('Language','English','not-built')}</dl></div></div>`)};
+const JOBS=[
+ {t:'Warehouse team leader',e:'Northway Distribution',where:'Cross Green, Leeds',mi:3,pay:26500,hours:'Full time, shifts',posted:'2 days ago',sk:['Order picking','Stock control','Team leadership','Health and safety']},
+ {t:'Warehouse supervisor (nights)',e:'ParcelPoint',where:'Wakefield',mi:9,pay:28000,hours:'Full time, nights',posted:'Yesterday',sk:['Team leadership','Order picking','Health and safety','Forklift operation']},
+ {t:'Goods-in operative',e:'Aire Valley Retail Park',where:'Leeds',mi:4,pay:22500,hours:'Full time, shifts',posted:'5 days ago',sk:['Loading and unloading','Using handheld scanners','Manual handling','Stock control']},
+ {t:'Stock controller',e:'Yorkshire Pantry Foods',where:'Morley',mi:6,pay:24000,hours:'Full time',posted:'3 days ago',sk:['Stock control','Inventory software (SAP)','Data entry']},
+ {t:'Customer service team member',e:'CityMart',where:'Leeds city centre',mi:2,pay:21000,hours:'Part time',posted:'Today',sk:['Customer service','Cash handling']},
+ {t:'Delivery driver’s mate',e:'QuickDrop Logistics',where:'Bradford',mi:11,pay:22000,hours:'Full time',posted:'4 days ago',sk:['Loading and unloading','Manual handling','Customer service']}];
+const TICK_S='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5 11-11" fill="none" stroke="#0f7a52" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function travelLimit(){const t=S.p.location&&S.p.location.travel||'';const m=t.match(/(\d+)/);return m?+m[1]:999}
+function payMin(){const t=S.p.pay&&S.p.pay.salary||'';if(/^Up to/.test(t))return 0;const m=t.replace(/,/g,'').match(/(\d+)/);return m?+m[1]:0}
+function reasons(j){const out=[],role=(S.p.goals&&S.p.goals.role||'').toLowerCase(),mine=S.p.skills.map(s=>s.n.toLowerCase());
+ const words=role.split(/\s+/).filter(w=>w.length>3);
+ if(words.length&&words.some(w=>j.t.toLowerCase().includes(w)))out.push('Close to the job you want next');
+ const sk=j.sk.filter(x=>mine.includes(x.toLowerCase()));
+ if(sk.length)out.push(`Uses ${sk.length} of your skills: ${sk.map(x=>x.toLowerCase()).join(', ')}`);
+ const lim=travelLimit();if(lim<999&&j.mi<=lim)out.push(`${j.mi} miles away, within the ${lim} miles you can travel`);
+ const pm=payMin();if(pm&&j.pay>=pm)out.push(`Pays at least the £${pm.toLocaleString('en-GB')} you’re looking for`);
+ return out}
+V['matching-jobs']=()=>{const n=Math.min(matches(),JOBS.length);
+ const list=JOBS.map(j=>({j,r:reasons(j)})).sort((a,b)=>b.r.length-a.r.length).slice(0,n);
+ const g=S.p.goals,loc=S.p.location||{};
+ const basis=[g&&g.role?`the job you want next (${esc(g.role)})`:'',S.p.skills.length?`your ${S.p.skills.length} skills`:'',has(loc.travel)?`travelling ${esc(loc.travel.toLowerCase())}${loc.town?' from '+esc(loc.town):''}`:'',S.p.pay&&S.p.pay.salary?`pay of ${esc(S.p.pay.salary)}`:''].filter(Boolean);
+ return back('profile','Back to your work profile')+banner()+`<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds"><span class="govuk-caption-l">Find a job</span><h1 class="govuk-heading-l">${n?`${n} new job${n>1?'s':''} match your profile`:'No matching jobs yet'}</h1>
+ ${n?`<p class="govuk-body">These jobs were added this week. We matched them to ${basis.length>1?basis.slice(0,-1).join(', ')+' and '+basis.slice(-1):basis[0]||'your profile'}.</p>`:`<p class="govuk-body">Add the job you want next, your skills and how far you can travel, and we’ll start matching jobs to you.</p><a href="#profile" role="button" class="govuk-button" data-module="govuk-button">Go to your work profile</a>`}
+ ${n?`<p class="govuk-body"><a class="govuk-link" href="#profile">Change what we match on</a></p>`:''}
+ ${list.map(({j,r},i)=>`<div class="workhub-job"><h2 class="govuk-heading-m govuk-!-margin-bottom-1"><a class="govuk-link" href="#not-built">${esc(j.t)}</a></h2><p class="govuk-body govuk-!-margin-bottom-2">${esc(j.e)}, ${esc(j.where)}</p>
+  <dl class="govuk-summary-list govuk-summary-list--no-border govuk-!-margin-bottom-3"><div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Pay</dt><dd class="govuk-summary-list__value">£${j.pay.toLocaleString('en-GB')} a year</dd></div><div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Hours</dt><dd class="govuk-summary-list__value">${esc(j.hours)}</dd></div><div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">Posted</dt><dd class="govuk-summary-list__value">${esc(j.posted)}</dd></div></dl>
+  ${r.length?`<h3 class="govuk-heading-s govuk-!-margin-bottom-2">Why it matches you</h3><ul class="workhub-why">${r.map(x=>`<li class="govuk-body-s">${TICK_S}${esc(x)}</li>`).join('')}</ul>`:''}
+  <button type="button" class="v3-linkbtn govuk-body-s" data-act="save-job" data-i="${i}" aria-pressed="${S.savedJobs&&S.savedJobs.includes(j.t)?'true':'false'}" data-job="${esc(j.t)}">${S.savedJobs&&S.savedJobs.includes(j.t)?'Saved':'Save this job'}${VH(' '+esc(j.t))}</button></div>`).join('')}
+ </div><div class="govuk-grid-column-one-third"><section class="workhub-progress-panel" aria-labelledby="better-heading"><h2 class="govuk-heading-s govuk-!-margin-bottom-2" id="better-heading">Get better matches</h2><p class="govuk-body-s">The more you add to your work profile, the better we can match jobs to you.</p><ul class="govuk-list govuk-body-s govuk-!-margin-bottom-0">${STEPS.filter(s=>!s.done()).slice(0,3).map(s=>`<li><a class="govuk-link" href="#${s.href}">${esc(s.title())}</a></li>`).join('')||'<li>Your profile is complete.</li>'}</ul></section></div></div>`};
 V['not-built']=()=>back('profile','Back to your work profile')+twoThirds(`<h1 class="govuk-heading-l">Not in this prototype</h1><p class="govuk-body">This page isn’t part of the work profile prototype. Go back to <a class="govuk-link" href="#profile">your work profile</a>.</p>`);
 V.notes=()=>back('profile','Back to your work profile')+`<div class="govuk-grid-row"><div class="govuk-grid-column-full"><h1 class="govuk-heading-l">Design notes: version 3</h1></div><div class="govuk-grid-column-two-thirds">
  <p class="govuk-body">Version 3 has the same content and data as version 2, the Jobseeker Work Profile, presented in the style of the Work Hub profile reference. Everything except the header menus uses GOV.UK Frontend 6.5.1 classes.</p>
  <h2 class="govuk-heading-m">What changed from version 2</h2><ul class="govuk-list govuk-list--bullet">
  <li>A blue hero with the person’s name, a profile strength score out of 100 (no ‘strong’ or ‘weak’ labels) and how many new jobs match.</li>
  <li>‘Your next step’: the one thing to do next, as the page’s only green button, with every step in ‘View all steps’.</li>
- <li>Sections with a blue top rule and the main action on the right; illustrated tiles for goals, qualifications and job preferences; a timeline for work history and volunteering.</li>
+ <li>Sections with a blue top rule and the main action on the right; illustrated tiles for goals, qualifications and job preferences; the HMRC timeline pattern for work history, volunteering and career breaks.</li>
  <li>A ‘This week’ and ‘Milestones’ panel. People can turn these progress features off. Advisers never see the score.</li>
  <li>The Next steps tool prompt and ‘Who can see your profile’ sit in the right-hand column.</li></ul>
  <h2 class="govuk-heading-m">How profile strength is worked out</h2><p class="govuk-body">Each section is worth points (skills and work history count most). ‘Support you might need’ and ‘Career breaks’ are worth nothing, so nobody feels pushed to share them.</p>
@@ -929,7 +995,7 @@ function chrome(){
 }
 
 /* ---- Router ---- */
-const SCREENS=[['profile','Your work profile'],['skills','Your skills'],['add-skill','Add a skill'],['edit-goals','Career goals'],['edit-cando','Jobs you could do now'],['edit-hours','Hours you can work'],['edit-pay','Pay'],['edit-location','Travel'],['edit-transport','Getting to work'],['edit-licences','Licences and certificates'],['edit-levels','English, maths and digital'],['edit-support','Support you might need'],['add-work','Add a job'],['list-education','Education'],['sharing','Who can see your profile'],['next-steps','Next steps tool'],['notes','Design notes']];
+const SCREENS=[['profile','Your work profile'],['your-details','Your details'],['matching-jobs','Matching jobs'],['skills','Your skills'],['add-skill','Add a skill'],['edit-goals','Career goals'],['edit-cando','Jobs you could do now'],['edit-hours','Hours you can work'],['edit-pay','Pay'],['edit-location','Travel'],['edit-transport','Getting to work'],['edit-licences','Licences and certificates'],['edit-levels','English, maths and digital'],['edit-support','Support you might need'],['add-work','Add a job'],['list-education','Education'],['sharing','Who can see your profile'],['next-steps','Next steps tool'],['notes','Design notes']];
 function resolve(v){let m;
  if(V[v])return V[v]();
  if((m=v.match(/^edit-skill-(\d+)$/))&&S.p.skills[+m[1]])return skillForm(+m[1]);
@@ -965,6 +1031,7 @@ document.addEventListener('click',e=>{
  if(act==='dismiss'){S.p.updates=S.p.updates.filter(x=>x.id!==a.dataset.id);S.flash='Update dismissed. Nothing was added to your profile.';render()}
  if(act==='still-right'){const v=S.p[a.dataset.id];if(v)delete v._review;saved('Thanks, your pay is confirmed');render()}
  if(act==='add-sugg'){S.p.skills.push({n:a.dataset.skill,lvl:'Some experience',from:[a.dataset.from]});saved(`${a.dataset.skill} added to your skills`);a.dataset.stay?go('skills'):render()}
+ if(act==='save-job'){S.savedJobs=S.savedJobs||[];const t=a.dataset.job;if(S.savedJobs.includes(t))S.savedJobs=S.savedJobs.filter(x=>x!==t);else S.savedJobs.push(t);const on=S.savedJobs.includes(t);a.setAttribute('aria-pressed',String(on));a.firstChild.textContent=on?'Saved':'Save this job';return}
  if(act==='remove-skill'){const s=S.p.skills.splice(+a.dataset.i,1)[0];S.flash=`${s.n} removed from your skills`;go('skills')}
  if(act==='remove-item'){const s=SECTIONS[a.dataset.id],it=S.p[a.dataset.id].splice(+a.dataset.i,1)[0];S.flash=`‘${s.head(it)}’ removed from ${s.title.toLowerCase()}`;go('profile')}
 });

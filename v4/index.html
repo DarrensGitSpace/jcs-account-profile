@@ -446,6 +446,9 @@ button, input, select, textarea { font-family: inherit; }
 .hdr-item{display:flex;align-items:center;justify-content:center;border-left:1px solid #fff;padding-left:10px}
 .hdr-item a{display:block;color:#fff;font-family:"GDS Transport",arial,sans-serif;font-size:16px;line-height:16px;font-weight:700;text-decoration:none}
 .hdr-item a:hover{text-decoration:underline}
+.hdr-item+.hdr-item{margin-left:10px}
+.v3-header__links .hdr-item:first-child{border-left:0;padding-left:0}
+.hdr-item a[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .hdr-item a:focus{outline:3px solid transparent;color:#0b0c0c;background:var(--focus);box-shadow:0 -2px var(--focus),0 4px #0b0c0c}
 /* service navigation menu buttons (jcs-menu-button from the playground) */
 .mbtn{display:inline-flex;align-items:center;gap:6px;margin:0;padding:0;border:0;background:none;font:inherit;color:var(--govuk-link-colour,#1a65a6);cursor:pointer}
@@ -1000,14 +1003,13 @@ const setOpen=(t,open)=>{t.setAttribute('aria-expanded',String(open));panelFor(t
 function closeMenus(){toggles().forEach(t=>setOpen(t,false));document.querySelectorAll('.mm').forEach(p=>p.hidden=true)}
 function placeMenus(onPhone){const anchor=document.getElementById('menu-home');for(const id of ['mega-menu','acctpanel']){const p=document.getElementById(id),t=document.querySelector(`[aria-controls="${id}"]`);if(onPhone&&t)t.closest('li').append(p);else anchor.before(p)}}
 phone.addEventListener('change',()=>placeMenus(phone.matches));
-function chrome(){
- document.getElementById('hdrlinks').innerHTML=`<div class="hdr-item"><a href="#profile">Sign out</a></div>`;
+function chrome(v){
+ document.getElementById('hdrlinks').innerHTML=`<div class="hdr-item"><a href="#profile"${['profile','your-details','sharing','skills','edit-prefs','edit-support'].includes(v)?' aria-current="page"':''}>My account</a></div><div class="hdr-item"><a href="#profile">Sign out</a></div>`;
  placeMenus(false);closeMenus();
- const li=(t,h)=>`<li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#${h}">${t}</a></li>`;
- document.getElementById('snav').innerHTML=li('AI work assistant','not-built')+li('Find a job','find-a-job')+li('Build a CV','build-cv')+li('Action plan','action-plan')+`<li class="govuk-service-navigation__item"><button type="button" class="mbtn" id="mega-menu-toggle" aria-expanded="false" aria-controls="mega-menu">More ${TRI}</button></li><li class="govuk-service-navigation__item govuk-service-navigation__item--active"><button type="button" class="mbtn" id="acctbtn" aria-expanded="false" aria-controls="acctpanel">My account ${TRI}</button></li>`;
- document.getElementById('acctpanel').innerHTML=`<div class="govuk-width-container"><p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-5"><a class="govuk-link" href="#account-home">Account home</a></p><div class="mm-row">${navGroups().map(g=>`<div class="mm-col"><h2 class="govuk-heading-s mm-h">${g[0]}</h2><ul class="mm-list">${g[1].map(([h,t,n])=>`<li><a class="govuk-link mm-link" href="#${h}">${t}</a>${n?'<strong class="govuk-tag">New</strong>':''}</li>`).join('')}</ul></div>`).join('')}</div></div>`;
+ const cur={'account-home':'account-home','find-a-job':'find-a-job','build-cv':'build-cv','action-plan':'action-plan'}[v];
+ const li=(t,h)=>`<li class="govuk-service-navigation__item${cur===h?' govuk-service-navigation__item--active':''}"><a class="govuk-service-navigation__link" href="#${h}"${cur===h?' aria-current="page"':''}>${cur===h?`<strong class="govuk-service-navigation__active-fallback">${t}</strong>`:t}</a></li>`;
+ document.getElementById('snav').innerHTML=li('Account home','account-home')+li('AI work assistant','not-built')+li('Find a job','find-a-job')+li('Build a CV','build-cv')+li('Action plan','action-plan')+`<li class="govuk-service-navigation__item"><button type="button" class="mbtn" id="mega-menu-toggle" aria-expanded="false" aria-controls="mega-menu">More ${TRI}</button></li>`;
  placeMenus(phone.matches)}
-
 /* ===== Router ===== */
 const SCREENS=[['profile','Your profile'],['account-home','Account home'],['your-details','Your details'],['add-education','Add education'],['add-work','Add a job'],['add-volunteering','Add volunteering'],['add-quals','Add a qualification or course'],['from-education-0','Add A levels from education'],['skills','Your skills'],['add-skill','Add a skill'],['skills-jobs','Jobs that use your skills'],['edit-prefs','Job preferences'],['edit-support','Support you might need'],['build-cv','Build a CV'],['find-a-job','Find a job'],['next-steps','Next steps'],['action-plan','Action plan'],['sharing','Who can see your profile'],['notes','Design notes']];
 function resolve(v){let m;
@@ -1021,7 +1023,7 @@ let moved=false;
 function render(){
  let v=location.hash.slice(1)||'profile';if(v==='main-content')return;
  let html=resolve(v);if(html==null){v='profile';html=V.profile()}
- chrome();
+ chrome(v);
  document.getElementById('hero').innerHTML=v==='profile'?hero():'';
  document.getElementById('view').innerHTML=html;
  document.getElementById('jump').value=SCREENS.some(s=>s[0]===v)?v:'';

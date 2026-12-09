@@ -844,8 +844,8 @@ V.profile=()=>{const p=S.p,empty=!PARTS.some(([id])=>filled[id]());
  const skills=`<section class="workhub-section" aria-labelledby="skills-heading">${sectionHeader('skills-heading','Skills',headerLink('add-skill','Add a skill'))}
   ${sk.length?`<ul class="workhub-skills">${sk.map(s=>`<li class="govuk-body workhub-skills__item">${esc(s.n)}</li>`).join('')}</ul><p class="govuk-body-s"><a class="govuk-link" href="#skills">Change your skills</a></p>`:`<p class="govuk-body">Skills are the things you’re good at, from work, school, volunteering or everyday life. Lots of people have more skills than they realise.</p>${empty?`<p class="govuk-body">Add your education or work history and we’ll suggest skills you might have.</p>`:''}`}
   ${suggestBox(false)}${rolesBox(3)}${usedBy('skills')}</section>`;
- const pr=p.prefs,row=(k,v)=>`<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">${k}</dt><dd class="govuk-summary-list__value">${v?esc(v):'<span class="workhub-tile__empty">Not added yet</span>'}</dd><dd class="govuk-summary-list__actions"><a class="govuk-link" href="#edit-prefs">${v?'Change':'Add'}${VH(' '+k.toLowerCase())}</a></dd></div>`;
- const prefs=`<section class="workhub-section" aria-labelledby="prefs-heading">${sectionHeader('prefs-heading','Job preferences','')}<dl class="govuk-summary-list">${row('Jobs you’re looking for',pr.role)}${row('Hours',(pr.hours||[]).join(', '))}${row('Lowest yearly pay',pr.pay)}${row('Where',has(pr.travel)?(pr.travel==='I only want to work from home'?pr.travel:`${pr.travel}${pr.town?' from '+pr.town:''}`):'')}</dl>${usedBy('prefs')}</section>`;
+ const pr=p.prefs,row=(k,v,pg)=>`<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">${k}</dt><dd class="govuk-summary-list__value">${v?esc(v):'<span class="workhub-tile__empty">Not added yet</span>'}</dd><dd class="govuk-summary-list__actions"><a class="govuk-link" href="#prefs-${pg}">${v?'Change':'Add'}${VH(' '+k.toLowerCase())}</a></dd></div>`;
+ const prefs=`<section class="workhub-section" aria-labelledby="prefs-heading">${sectionHeader('prefs-heading','Job preferences',prefsSet()?'':headerLink('edit-prefs','Add job preferences'))}<dl class="govuk-summary-list">${row('Jobs you’re looking for',pr.role,'role')}${row('Hours',(pr.hours||[]).join(', '),'hours')}${row('Lowest yearly pay',pr.pay,'pay')}${row('Where',has(pr.travel)?(pr.travel==='I only want to work from home'?pr.travel:`${pr.travel}${pr.town?' from '+pr.town:''}`):'','where')}</dl>${usedBy('prefs')}</section>`;
  const sup=p.support,supSet=filled.support();
  const support=`<section class="workhub-section" aria-labelledby="support-heading">${sectionHeader('support-heading','Support you might need',headerLink('edit-support',supSet?'Change':'Add',' support you might need'))}<div class="workhub-private">${LOCK_ICON}<div>${supSet?`<ul class="govuk-list govuk-list--bullet govuk-!-margin-bottom-2">${[...(sup.work||[]),...(sup.search||[])].filter(x=>!/^No/.test(x)).map(x=>`<li>${esc(x)}</li>`).join('')||'<li>Nothing affects the work you can do</li>'}</ul>${sup.adjust?`<p class="govuk-body govuk-!-margin-bottom-2">Support that would help: ${esc(sup.adjust)}</p>`:''}`:`<p class="govuk-body">Optional. Tell us about anything that affects the work you can do, or makes it harder to look for work, like caring for someone or a health condition. We can then suggest support, like help with childcare or travel costs.</p>`}<p class="govuk-body-s govuk-!-margin-bottom-0">Only you can see this. Employers never see it. ${S.share.support==='Yes'?'Next steps and your action plan use it to suggest support.':'Your tools and your work coach can only use it if you say so.'} <a class="govuk-link" href="#sharing">Change who can use it</a></p></div></div></section>`;
  const links=`<ul class="govuk-list govuk-!-margin-top-6"><li><a class="govuk-link" href="#sharing">Who can see your profile</a></li><li><a class="govuk-link" href="#download">Download your profile</a></li></ul>`;
@@ -873,9 +873,27 @@ function itemForm(id,i){const s=SECTIONS[id],it=i!=null?S.p[id][i]:null,v=S.form
  const cap=id==='work'||id==='volunteering'?'Work history and volunteering':s.title;
  return back('profile','Back to your profile')+twoThirds(`${errSummary(errs,s.fields)}<span class="govuk-caption-l">${esc(cap)}</span><h1 class="govuk-heading-l">${it?'Change':'Add'} ${it?'this':(/^[aeiou]/.test(s.item)?'an':'a')} ${s.item}</h1>
  <form data-form="item" data-id="${id}" data-i="${i!=null?i:''}" novalidate>${s.fields.map(f=>fieldHTML(f,v[f.k],errs[f.k])).join('')}<button class="govuk-button" data-module="govuk-button" type="submit">Save</button></form>`)}
-V['edit-prefs']=()=>{const s=SECTIONS.prefs,v=S.form||S.p.prefs,errs=S.err||{};S.form=null;S.err=null;
- return back('profile','Back to your profile')+twoThirds(`<span class="govuk-caption-l">Your profile</span><h1 class="govuk-heading-l">Job preferences</h1><p class="govuk-body">Answer what you can. You can change these at any time.</p>
- <form data-form="prefs" novalidate>${s.fields.map(f=>fieldHTML(f,v[f.k],errs[f.k])).join('')}<button class="govuk-button" data-module="govuk-button" type="submit">Save</button></form>`)};
+/* ---- Job preferences: one question per page ---- */
+const PREF_PAGES=[
+ {k:'role',fields:['role']},
+ {k:'hours',fields:['hours']},
+ {k:'pay',fields:['pay']},
+ {k:'where',h1:'Where do you want to work?',fields:['town','travel']}];
+const prefField=k=>SECTIONS.prefs.fields.find(f=>f.k===k);
+const asHeading=h=>h.replace(/<legend class="govuk-fieldset__legend govuk-fieldset__legend--l">([\s\S]*?)<\/legend>/,'<legend class="govuk-fieldset__legend govuk-fieldset__legend--l"><h1 class="govuk-fieldset__heading">$1</h1></legend>').replace(/(<label class="govuk-label govuk-label--l"[^>]*>[\s\S]*?<\/label>)/,'<h1 class="govuk-label-wrapper">$1</h1>');
+function prefPage(mode,k){const pg=PREF_PAGES.find(x=>x.k===k);if(!pg)return null;
+ if(mode!=='change'&&!S.draft)S.draft=JSON.parse(JSON.stringify(S.p.prefs));
+ const v=mode==='change'?S.p.prefs:S.draft,n=PREF_PAGES.indexOf(pg);
+ const backTo=mode==='change'?'profile':mode==='check'?'prefs-check':(n?'add-prefs-'+PREF_PAGES[n-1].k:'profile');
+ const body=pg.h1?`<h1 class="govuk-heading-l">${pg.h1}</h1>${pg.fields.map(f=>fieldHTML(prefField(f),v[f],null,'m')).join('')}`:asHeading(fieldHTML(prefField(pg.fields[0]),v[pg.fields[0]],null,'l'));
+ return back(backTo)+twoThirds(`<span class="govuk-caption-l">Job preferences</span>
+ <form data-form="pref" data-mode="${mode}" data-k="${k}" novalidate>${body}
+ <div class="govuk-button-group"><button class="govuk-button" data-module="govuk-button" type="submit">${mode==='change'?'Save':'Continue'}</button>${mode==='add'?`<button type="submit" class="v3-linkbtn govuk-body" name="skip" value="1">Skip this question</button>`:''}</div></form>`)}
+V['prefs-check']=()=>{const d=S.draft||S.p.prefs;
+ const rows=[['Jobs you’re looking for',d.role,'role'],['Hours',(d.hours||[]).join(', '),'hours'],['Lowest yearly pay',d.pay,'pay'],['Where',d.travel?(d.travel==='I only want to work from home'?d.travel:d.travel+(d.town?' from '+d.town:'')):(d.town||''),'where']];
+ return back('add-prefs-where')+twoThirds(`<span class="govuk-caption-l">Job preferences</span><h1 class="govuk-heading-l">Check your job preferences</h1>
+ <dl class="govuk-summary-list">${rows.map(([k,v,pg])=>`<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">${k}</dt><dd class="govuk-summary-list__value">${v?esc(v):'<span class="workhub-tile__empty">Not answered</span>'}</dd><dd class="govuk-summary-list__actions"><a class="govuk-link" href="#check-prefs-${pg}">Change${VH(' '+k.toLowerCase())}</a></dd></div>`).join('')}</dl>
+ <button type="button" class="govuk-button" data-module="govuk-button" data-act="prefs-save">Save job preferences</button>`)};
 V['edit-support']=()=>{const s=SECTIONS.support,v=S.p.support||{};
  return back('profile','Back to your profile')+twoThirds(`<span class="govuk-caption-l">Your profile</span><h1 class="govuk-heading-l">Support you might need (optional)</h1>
  <div class="govuk-inset-text">Only you can see this. We will never share it with employers. Your work coach and your Work hub tools can only use it if you say so.</div>
@@ -992,7 +1010,7 @@ V.notes=()=>back('profile','Back to your profile')+`<div class="govuk-grid-row">
  <h2 class="govuk-heading-m">Profile and account home</h2><ul class="govuk-list govuk-list--bullet"><li><strong>Account profile</strong>: information about the person: education, experience, qualifications, skills and job preferences.</li><li><strong>Account home</strong>: how they’ve used our tools: CVs, action plan, saved jobs, AI chats and next steps. The account home in this prototype is the version 9 account home from the action plan prototypes, with a link to the profile added.</li></ul>
  <h2 class="govuk-heading-m">What we took out from version 3</h2><ul class="govuk-list govuk-list--bullet"><li>All gamification: profile strength, steps, the weekly tracker and milestones. We can add these back later.</li><li>Career goals tiles, jobs you could do now, career breaks, transport, and English and maths levels. These could come back after the MVP.</li></ul>
  <h2 class="govuk-heading-m">Sections, in order</h2><p class="govuk-body">Education, then work history and volunteering, then qualifications and courses, then skills, then job preferences, then support you might need (optional). Skills come after the others on purpose: by then we have enough to suggest skills, which helps people, especially 18 to 24 year olds not in education, employment or training (NEETs), who find it hard to say what skills they have.</p>
- <h2 class="govuk-heading-m">Getting the most from what people tell us</h2><ul class="govuk-list govuk-list--bullet"><li><strong>Skill suggestions</strong>: AI reads education, jobs, volunteering and qualifications and suggests skills, grouped by where they came from. Nothing is added until the person ticks it. Suggestions they reject don’t come back.</li><li><strong>Skills map</strong>: compares their skills with the skills every job needs, to show jobs they might not have thought of and the skills they’d need to build.</li><li><strong>Qualification prompts</strong>: if education mentions A levels, GCSEs or a degree that aren’t in qualifications, we ask whether to add them, with grades optional.</li><li><strong>Information from other tools</strong>: things said to the AI work assistant or added in Build a CV are offered back to the profile, never added silently.</li><li><strong>How it’s used</strong>: each section ends with a line saying how that information can be used, for example to fill in CVs or find jobs.</li></ul>
+ <h2 class="govuk-heading-m">Getting the most from what people tell us</h2><ul class="govuk-list govuk-list--bullet"><li><strong>Skill suggestions</strong>: AI reads education, jobs, volunteering and qualifications and suggests skills, grouped by where they came from. Nothing is added until the person ticks it. Suggestions they reject don’t come back.</li><li><strong>Skills map</strong>: compares their skills with the skills every job needs, to show jobs they might not have thought of and the skills they’d need to build.</li><li><strong>Qualification prompts</strong>: if education mentions A levels, GCSEs or a degree that aren’t in qualifications, we ask whether to add them, with grades optional.</li><li><strong>Information from other tools</strong>: things said to the AI work assistant or added in Build a CV are offered back to the profile, never added silently.</li><li><strong>Job preferences</strong>: one question per page when adding them, then a check your answers page. Each Change link on the profile goes straight to that one question and back.</li><li><strong>How it’s used</strong>: each section ends with a line saying how that information can be used, for example to fill in CVs or find jobs.</li></ul>
  <h2 class="govuk-heading-m">Questions to test</h2><ul class="govuk-list govuk-list--bullet"><li>Do people trust AI skill suggestions, and do they understand where each one came from?</li><li>Do people understand the difference between the profile and account home?</li><li>When something changes in Build a CV, should it update the profile automatically or ask first?</li><li>Do people feel comfortable telling us about support needs, and is ‘private unless you say so’ the right default?</li><li>Is ‘Job preferences’ enough, or do people expect career goals in the MVP?</li></ul>
  <h2 class="govuk-heading-m">Where each section is used</h2></div><div class="govuk-grid-column-full">
  <table class="govuk-table"><thead class="govuk-table__head"><tr class="govuk-table__row"><th scope="col" class="govuk-table__header">Section</th><th scope="col" class="govuk-table__header">Where it comes from</th><th scope="col" class="govuk-table__header">Used in</th><th scope="col" class="govuk-table__header">What we do with it</th></tr></thead><tbody class="govuk-table__body">${NOTE_ROWS.map(r=>`<tr class="govuk-table__row"><th scope="row" class="govuk-table__header">${esc(r[0])}</th>${r.slice(1).map(c=>`<td class="govuk-table__cell">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;
@@ -1018,13 +1036,16 @@ function chrome(v){
  document.getElementById('snav').innerHTML=li('Account home','account-home')+li('AI work assistant','not-built')+li('Find a job','find-a-job')+li('Build a CV','build-cv')+li('Action plan','action-plan')+`<li class="govuk-service-navigation__item"><button type="button" class="mbtn" id="mega-menu-toggle" aria-expanded="false" aria-controls="mega-menu">More ${TRI}</button></li>`;
  placeMenus(phone.matches)}
 /* ===== Router ===== */
-const SCREENS=[['profile','Your profile'],['account-home','Account home'],['your-details','Your details'],['add-education','Add education'],['add-work','Add a job'],['add-volunteering','Add volunteering'],['add-quals','Add a qualification or course'],['from-education-0','Add A levels from education'],['skills','Your skills'],['add-skill','Add a skill'],['skills-jobs','Jobs that use your skills'],['edit-prefs','Job preferences'],['edit-support','Support you might need'],['build-cv','Build a CV'],['find-a-job','Find a job'],['next-steps','Next steps'],['action-plan','Action plan'],['sharing','Who can see your profile'],['notes','Design notes']];
+const SCREENS=[['profile','Your profile'],['account-home','Account home'],['your-details','Your details'],['add-education','Add education'],['add-work','Add a job'],['add-volunteering','Add volunteering'],['add-quals','Add a qualification or course'],['from-education-0','Add A levels from education'],['skills','Your skills'],['add-skill','Add a skill'],['skills-jobs','Jobs that use your skills'],['edit-prefs','Job preferences: add (question 1)'],['prefs-check','Job preferences: check answers'],['edit-support','Support you might need'],['build-cv','Build a CV'],['find-a-job','Find a job'],['next-steps','Next steps'],['action-plan','Action plan'],['sharing','Who can see your profile'],['notes','Design notes']];
 function resolve(v){let m;
  if(V[v])return V[v]();
  if((m=v.match(/^add-([a-z]+)$/))&&SECTIONS[m[1]]&&SECTIONS[m[1]].list)return itemForm(m[1],null);
  if((m=v.match(/^edit-([a-z]+)-(\d+)$/))&&SECTIONS[m[1]]&&S.p[m[1]][+m[2]])return itemForm(m[1],+m[2]);
  if((m=v.match(/^remove-([a-z]+)-(\d+)$/))&&SECTIONS[m[1]])return removeView(m[1],+m[2]);
  if((m=v.match(/^from-education-(\d+)$/)))return fromEducation(+m[1]);
+ if((m=v.match(/^(add|check)-prefs-([a-z]+)$/)))return prefPage(m[1],m[2]);
+ if((m=v.match(/^prefs-([a-z]+)$/))&&m[1]!=='check')return prefPage('change',m[1]);
+ if(v==='edit-prefs'){S.draft=null;return prefPage('add','role')}
  return null}
 let moved=false;
 function render(){
@@ -1053,6 +1074,7 @@ document.addEventListener('click',e=>{
  if(act==='sugg-none'){suggestions().forEach(g=>g.skills.slice(0,3).forEach(n=>S.p.dismissed.push(n)));S.flash='Thanks. We won’t suggest those skills again.';render()}
  if(act==='edu-no'){S.p.eduDismissed.push(a.dataset.place);S.flash='Thanks. We won’t ask about those again.';render()}
  if(act==='save-job'){const t=a.dataset.job;if(S.savedJobs.includes(t))S.savedJobs=S.savedJobs.filter(x=>x!==t);else S.savedJobs.push(t);const on=S.savedJobs.includes(t);a.setAttribute('aria-pressed',String(on));a.firstChild.textContent=on?'Saved':'Save this job';return}
+ if(act==='prefs-save'){if(S.draft)S.p.prefs=S.draft;S.draft=null;S.flash='Job preferences saved';go('profile');return}
  if(act==='remove-skill'){const s=S.p.skills.splice(+a.dataset.i,1)[0];S.flash=`${s.n} removed from your skills`;render()}
  if(act==='remove-item'){const id=a.dataset.id,s=SECTIONS[id],it=S.p[id].splice(+a.dataset.i,1)[0];S.flash=`‘${s.head(it)}’ removed from your profile`;go('profile')}
 });
@@ -1070,7 +1092,12 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,kind=
   const g=suggestions();if(['education','work','volunteering','quals'].includes(id)&&g.length)S.flash+='. We’ve suggested some skills you might have.';
   go('profile')}
  if(kind==='support'){const v=readForm(f,SECTIONS.support.fields);S.p.support=v;S.flash='Support you might need saved';go('profile')}
- if(kind==='prefs'){const s=SECTIONS.prefs,v=readForm(f,s.fields);S.p.prefs=v;S.flash='Job preferences saved';go('profile')}
+ if(kind==='pref'){const pg=PREF_PAGES.find(x=>x.k===f.dataset.k),mode=f.dataset.mode,skip=e.submitter&&e.submitter.name==='skip';
+  const v=readForm(f,pg.fields.map(prefField)),target=mode==='change'?S.p.prefs:S.draft;
+  if(!skip)pg.fields.forEach(k=>target[k]=v[k]);
+  if(mode==='change'){S.flash='Job preferences saved';go('profile');return}
+  if(mode==='check'){go('prefs-check');return}
+  const n=PREF_PAGES.indexOf(pg);go(n<PREF_PAGES.length-1?'add-prefs-'+PREF_PAGES[n+1].k:'prefs-check')}
  if(kind==='skill'){const n=String(new FormData(f).get('n')||'').trim(),errs={};
   if(!n)errs.n='Enter a skill';
   else if(S.p.skills.some(s=>s.n.toLowerCase()===n.toLowerCase()))errs.n=`You’ve already added ${n}`;

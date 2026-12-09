@@ -60,11 +60,11 @@ button, input, select, textarea { font-family: inherit; }
   flex-wrap: wrap;
   align-items: center;
   gap: 20px 40px;
-  padding: 30px 0 35px;
+  padding: 20px 0 25px;
 }
 
 @media (min-width: 40.0625em) {
-  .workhub-profile-hero__inner { padding: 40px 0 45px; }
+  .workhub-profile-hero__inner { padding: 30px 0 35px; }
 }
 
 .workhub-profile-hero__main {
@@ -220,7 +220,7 @@ button, input, select, textarea { font-family: inherit; }
   gap: 5px 15px;
   margin-bottom: 20px;
   padding-top: 20px;
-  border-top: 4px solid var(--workhub-brand);
+  border-top: 5px solid var(--workhub-brand);
 }
 
 .workhub-section-header .govuk-heading-m { margin-bottom: 0; }
@@ -552,7 +552,7 @@ button, input, select, textarea { font-family: inherit; }
 .v4-panel{background:var(--surface);border-top:5px solid #1d70b8;padding:15px 20px 5px;margin-bottom:30px}
 .v4-panel h2{margin-top:0}
 .v4-uses{list-style:none;margin:0 0 15px;padding:0}
-.v4-uses li{margin-bottom:15px;font-size:16px;line-height:1.25;font-family:"GDS Transport",arial,sans-serif}
+.v4-uses li{margin-bottom:20px;font-size:19px;line-height:1.3157894737;font-family:"GDS Transport",arial,sans-serif}
 .v4-uses li span{display:block;color:#484949;margin-top:3px}
 .v4-meter{height:10px;background:#d2e2f1;border-radius:5px;overflow:hidden;margin:6px 0 4px;max-width:220px}
 .v4-meter span{display:block;height:100%;background:#1d70b8}
@@ -853,12 +853,12 @@ V.profile=()=>{const p=S.p,empty=!PARTS.some(([id])=>filled[id]());
  const sup=p.support,supSet=filled.support();
  const support=`<section class="workhub-section" aria-labelledby="support-heading">${sectionHeader('support-heading','Support you might need',supSet?'':headerLink('edit-support','Add',' support you might need'))}<div class="workhub-private">${LOCK_ICON}<div style="flex:1">${supSet?`<dl class="govuk-summary-list govuk-!-margin-bottom-3">${FLOWS.support.pages.map(pg=>{const v=pg.show(sup);return `<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">${pg.row}</dt><dd class="govuk-summary-list__value">${v?esc(v):'<span class="workhub-tile__empty">Not answered</span>'}</dd><dd class="govuk-summary-list__actions"><a class="govuk-link" href="#support-${pg.k}">Change${VH(' '+pg.row.toLowerCase())}</a></dd></div>`}).join('')}</dl>`:`<p class="govuk-body">Optional. Tell us about anything that affects the work you can do, or makes it harder to look for work, like caring for someone or a health condition. We can then suggest support, like help with childcare or travel costs.</p>`}<p class="govuk-body govuk-!-margin-bottom-0">Only you can see this. Employers never see it. ${S.share.support==='Yes'?'Next steps and your action plan use it to suggest support.':'Your tools and your work coach can only use it if you say so.'} <a class="govuk-link" href="#sharing">Change who can use it</a></p></div></div></section>`;
  const links=`<ul class="govuk-list govuk-!-margin-top-6"><li><a class="govuk-link" href="#sharing">Who can see your profile</a></li><li><a class="govuk-link" href="#download">Download your profile</a></li></ul>`;
- const uses=`<section class="v4-panel" aria-labelledby="uses-heading"><h2 class="govuk-heading-s" id="uses-heading">Where we use your profile</h2><p class="govuk-body-s">You add things once. These tools fill themselves in from your profile, so you don’t have to type them again.</p><ul class="v4-uses">
+ const uses=`<section class="v4-panel" aria-labelledby="uses-heading"><h2 class="govuk-heading-s" id="uses-heading">Where we use your profile</h2><p class="govuk-body">You add things once. These tools fill themselves in from your profile, so you don’t have to type them again.</p><ul class="v4-uses">
   <li><a class="govuk-link govuk-!-font-weight-bold" href="#build-cv">Build a CV</a><span>Fills in your education, experience, qualifications and skills.</span></li>
   <li><a class="govuk-link govuk-!-font-weight-bold" href="#find-a-job">Find a job</a><span>Shows jobs that match your skills and preferences.</span></li>
   <li><a class="govuk-link govuk-!-font-weight-bold" href="#next-steps">Next steps</a><span>Skips questions you’ve already answered here.</span></li>
   <li><a class="govuk-link govuk-!-font-weight-bold" href="#action-plan">Action plan</a><span>Suggests courses for skills you’re missing.</span></li></ul></section>`;
- const home=`<section class="v4-panel" aria-labelledby="home-heading"><h2 class="govuk-heading-s" id="home-heading">Looking for your CVs or action plan?</h2><p class="govuk-body-s">Your CVs, action plan, saved jobs and chats with the AI work assistant are on your account home.</p><p class="govuk-body-s"><a class="govuk-link" href="#account-home">Go to account home</a></p></section>`;
+ const home=`<section class="v4-panel" aria-labelledby="home-heading"><h2 class="govuk-heading-s" id="home-heading">Looking for your CVs or action plan?</h2><p class="govuk-body">Your CVs, action plan, saved jobs and chats with the AI work assistant are on your account home.</p><p class="govuk-body"><a class="govuk-link" href="#account-home">Go to account home</a></p></section>`;
  return `${banner()}<div class="govuk-grid-row"><div class="govuk-grid-column-two-thirds">${start}${updates}${edu}${exp}${quals}${skills}${prefs}${support}${links}</div><div class="govuk-grid-column-one-third">${uses}${home}</div></div>`};
 
 V.skills=()=>{const sk=S.p.skills;

@@ -595,6 +595,10 @@ button, input, select, textarea { font-family: inherit; }
 .v4-panel{background:none;border-top:0;padding:0;margin-bottom:40px}
 .v4-panel .v6-card__title{margin:0 0 15px!important;padding:12px 15px;background:#e8f1f8;border-left:5px solid #1d70b8}
 @media (max-width:40.0525em){.workhub-section-header,.v4-panel .v6-card__title{margin-left:-15px!important;margin-right:-15px!important}}
+/* Version 7: panels inside sections use the dashed border, not a left stroke, so they don't repeat the header bands */
+.workhub-private,.v4-prompt,.v4-ai{background:#fff;border:2px dashed var(--workhub-surface-border,#8eb8dc);border-left:2px dashed var(--workhub-surface-border,#8eb8dc);padding:15px 20px}
+.v4-prompt{margin:0 0 20px}
+.v4-ai{margin-top:20px}
 .v6-rows{list-style:none;margin:0 0 15px;padding:0}
 .v6-rows li{border-bottom:1px solid #b1b4b6}
 .v6-rows__link{position:relative;display:block;padding:10px 30px 10px 0;text-decoration:none;font-size:16px}

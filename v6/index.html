@@ -1077,7 +1077,7 @@ function closeMenus(){toggles().forEach(t=>setOpen(t,false));document.querySelec
 function placeMenus(onPhone){const anchor=document.getElementById('menu-home');for(const id of ['mega-menu','acctpanel']){const p=document.getElementById(id),t=document.querySelector(`[aria-controls="${id}"]`);if(onPhone&&t)t.closest('li').append(p);else anchor.before(p)}}
 phone.addEventListener('change',()=>placeMenus(phone.matches));
 function chrome(v){
- document.getElementById('hdrlinks').innerHTML=`<div class="hdr-item"><a href="#profile"${['profile','your-details','sharing','skills','edit-prefs','edit-support'].includes(v)?' aria-current="page"':''}>My account</a></div><div class="hdr-item"><a href="#profile">Sign out</a></div>`;
+ document.getElementById('hdrlinks').innerHTML=`<div class="hdr-item"><a href="#profile"${['profile','your-details','sharing','skills','edit-prefs','edit-support'].includes(v)?' aria-current="page"':''}>My profile</a></div><div class="hdr-item"><a href="#profile">Sign out</a></div>`;
  placeMenus(false);closeMenus();
  const cur={'account-home':'account-home','find-a-job':'find-a-job','build-cv':'build-cv','action-plan':'action-plan'}[v];
  const li=(t,h)=>`<li class="govuk-service-navigation__item${cur===h?' govuk-service-navigation__item--active':''}"><a class="govuk-service-navigation__link" href="#${h}"${cur===h?' aria-current="page"':''}>${cur===h?`<strong class="govuk-service-navigation__active-fallback">${t}</strong>`:t}</a></li>`;

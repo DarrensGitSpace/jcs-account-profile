@@ -587,6 +587,21 @@ button, input, select, textarea { font-family: inherit; }
 
 /* Navigation as the live Work Hub: More shows the blue bar while open, For employers sits on the right */
 @media (min-width:40.0625em){.govuk-service-navigation__item:has(.mbtn[aria-expanded=true]){border-bottom:5px solid var(--govuk-link-colour,#1a65a6);padding-bottom:10px}.mm-strap-group{margin-left:auto!important}}
+
+.v6-rows{list-style:none;margin:0 0 20px;padding:0}
+.v6-rows li{border-bottom:1px solid #b1b4b6}
+.v6-rows__link{position:relative;display:block;padding:15px 30px 15px 0;text-decoration:none;font-size:19px;line-height:1.3157894737}
+.v6-rows__link .govuk-\!-font-weight-bold{text-decoration:underline}
+.v6-rows__meta{display:block;margin-top:5px;color:#0b0c0c;font-weight:400;font-size:19px}
+.v6-rows__chevron{position:absolute;right:5px;top:50%;margin-top:-10px}
+.workhub-home-section{margin-bottom:40px}
+.workhub-home-section__header{margin:0 0 20px}
+
+/* Upcoming actions: more room around each action */
+.workhub-upcoming{margin:0 0 20px}
+.workhub-upcoming__item{padding:20px 0!important}
+.workhub-upcoming__item:first-child{padding-top:10px!important}
+.workhub-upcoming__item .govuk-\!-margin-bottom-1{margin-bottom:10px!important}
 </style>
 </head>
 <body class="govuk-template__body">
@@ -993,7 +1008,7 @@ V['account-home']=()=>{const f=S.mode==='filled';
   <h2 class="govuk-heading-m workhub-nextsteps-promo__title" id="promo-title">Get personalised next steps</h2>
   <p class="govuk-body workhub-nextsteps-promo__text">Answer some questions and we’ll suggest 3 next steps, whether you’re ready to apply for jobs or not sure where to start.</p>
   <a href="#next-steps" role="button" draggable="false" class="govuk-button govuk-button--inverse" data-module="govuk-button">Get your next steps<svg class="govuk-button__start-icon" xmlns="http://www.w3.org/2000/svg" width="17.5" height="19" viewBox="0 0 33 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/></svg></a></div></section>
- ${homeSection('searches','search','Previous job searches',f?`<ul class="govuk-list govuk-list--bullet"><li><a class="govuk-link" href="#find-a-job">Warehouse team leader in Leeds</a></li><li><a class="govuk-link" href="#find-a-job">Stock controller within 10 miles of Leeds</a></li></ul><p class="govuk-body"><a class="govuk-link" href="#find-a-job">Browse jobs</a></p>`:`<p class="govuk-body">Nothing to see here (yet).</p><p class="govuk-body"><a class="govuk-link" href="#find-a-job">Browse jobs</a></p>`)}
+ ${homeSection('searches','search','Previous job searches',f?`<ul class="v6-rows">${[['Warehouse team leader in Leeds','Searched 7 December 2026'],['Stock controller within 10 miles of Leeds','Searched 2 December 2026']].map(r=>`<li><a class="govuk-link v6-rows__link" href="#find-a-job"><span class="govuk-!-font-weight-bold">${r[0]}</span><span class="v6-rows__meta">${r[1]}</span><svg class="v6-rows__chevron" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true" focusable="false"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3"/></svg></a></li>`).join('')}</ul><p class="govuk-body"><a class="govuk-link" href="#find-a-job">Browse jobs</a></p>`:`<p class="govuk-body">Nothing to see here (yet).</p><p class="govuk-body"><a class="govuk-link" href="#find-a-job">Browse jobs</a></p>`)}
  ${homeSection('upcoming','cal','Upcoming actions',acts.length?`<p class="govuk-body">You have ${plural(acts.length,'action')} in your action plan.</p><ul class="workhub-upcoming">${acts.map(a=>`<li class="workhub-upcoming__item"><p class="govuk-body govuk-!-font-weight-bold govuk-!-margin-bottom-1">${esc(a[0])}</p>${a[1]?`<p class="govuk-body govuk-!-margin-bottom-1">Target date: ${a[1]}</p>`:''}<p class="govuk-body">${TAG[a[2]]}</p></li>`).join('')}</ul><p class="govuk-body"><a class="govuk-link" href="#action-plan">View your action plan</a></p>`:`<p class="govuk-body">You have no upcoming actions.</p><p class="govuk-body"><a class="govuk-link" href="#action-plan">Create an action plan</a></p>`)}
  ${homeSection('chats','chat','Previous chats',f?`<ul class="govuk-list govuk-list--bullet"><li><a class="govuk-link" href="#not-built">Getting a forklift licence</a>, 28 November 2026</li><li><a class="govuk-link" href="#not-built">Moving up to team leader</a>, 21 November 2026</li></ul><p class="govuk-body"><a class="govuk-link" href="#not-built">Start chat</a></p>`:`<p class="govuk-body">You’ve not talked to us yet!</p><p class="govuk-body">More people are using AI in their search for work.</p><p class="govuk-body">Some things you could ask:</p><ul class="govuk-list govuk-list--bullet"><li>how do I write better job applications?</li><li>what skills do employers look for?</li><li>how do I tell employers about adjustments I need?</li></ul><p class="govuk-body"><a class="govuk-link" href="#not-built">Start chat</a></p>`)}
  ${homeSection('cvs','cv','Your CVs',f?`<ul class="govuk-list govuk-list--bullet"><li><a class="govuk-link" href="#build-cv">Warehouse CV</a>, changed 30 November 2026</li><li><a class="govuk-link" href="#build-cv">Retail CV</a>, changed 12 October 2026</li></ul><p class="govuk-body"><a class="govuk-link" href="#build-cv">Build a CV</a></p>`:`<p class="govuk-body">You don’t have a CV right now.</p><p class="govuk-body">We’ve made CV creation easy, breaking the process up into manageable steps so you can build your own.</p><p class="govuk-body">You’ll get a perfectly formatted document that’s ready to go.</p><p class="govuk-body"><a class="govuk-link" href="#build-cv">Build a CV</a></p>`)}

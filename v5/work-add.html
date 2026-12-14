@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template govuk-template--rebranded">
+<head>
+<meta charset="utf-8">
+<title>Add a job or volunteering – Work Hub – GOV.UK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d70b8">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/govuk-frontend@5/dist/govuk/govuk-frontend.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="govuk-template__body app-page">
+<script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header class="govuk-header" data-module="govuk-header">
+<div class="govuk-header__container govuk-width-container app-header">
+<div class="govuk-header__logo">
+<a href="index.html" class="govuk-header__link govuk-header__link--homepage">
+<img src="images/govuk-crown.png" alt="" class="app-header__crown" width="28" height="26">
+<span class="app-header__logotype" aria-hidden="true">GOV<span class="app-header__dot"></span>UK</span>
+<span class="govuk-visually-hidden">GOV.UK</span>
+</a>
+</div>
+<a href="#" class="govuk-header__link app-header__sign-out">Sign out</a>
+</div>
+</header>
+<section class="govuk-service-navigation" aria-label="Service information" data-module="govuk-service-navigation">
+<div class="govuk-width-container">
+<div class="govuk-service-navigation__container">
+<span class="govuk-service-navigation__service-name"><span class="govuk-service-navigation__text">Work Hub</span></span>
+<p class="app-lang">English | <a class="govuk-link" href="#" lang="cy" hreflang="cy">Cymraeg</a></p>
+<nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+<button type="button" class="govuk-service-navigation__toggle govuk-js-service-navigation-toggle" aria-controls="navigation" hidden>Menu</button>
+<ul class="govuk-service-navigation__list" id="navigation">
+<li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">AI work assistant</a></li>
+<li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">Find a job</a></li>
+<li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">Build a CV</a></li>
+<li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">Action plan</a></li>
+<li class="govuk-service-navigation__item govuk-service-navigation__item--active"><a class="govuk-service-navigation__link" href="index.html" aria-current="true"><strong class="govuk-service-navigation__active-fallback">My account</strong></a></li>
+</ul>
+</nav>
+</div>
+</div>
+</section>
+<div class="app-phase"><div class="govuk-width-container">
+<div class="govuk-phase-banner">
+<p class="govuk-phase-banner__content">
+<strong class="govuk-tag govuk-phase-banner__content__tag">Beta</strong>
+<span class="govuk-phase-banner__text">This is a new service. Help us improve it and <a class="govuk-link" href="#" target="_blank" rel="noreferrer noopener">give your feedback (opens in new tab)</a>.</span>
+</p>
+</div>
+</div></div>
+<div class="govuk-width-container"><a href="work.html" class="govuk-back-link">Back</a></div>
+<div class="govuk-width-container">
+<main class="govuk-main-wrapper app-main " id="main-content">
+<span class="govuk-caption-l">Work and volunteering</span>
+<h1 class="govuk-heading-l">Add a job or volunteering</h1>
+<form id="job-form" novalidate>
+<div class="govuk-form-group">
+<fieldset class="govuk-fieldset">
+<legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Is this a paid job or volunteering?</legend>
+<div class="govuk-radios" data-module="govuk-radios">
+<div class="govuk-radios__item"><input class="govuk-radios__input" id="kind" name="kind" type="radio" value="paid" checked><label class="govuk-label govuk-radios__label" for="kind">Paid job</label></div>
+<div class="govuk-radios__item"><input class="govuk-radios__input" id="kind-2" name="kind" type="radio" value="volunteering"><label class="govuk-label govuk-radios__label" for="kind-2">Volunteering</label></div>
+</div>
+</fieldset>
+</div>
+<div class="govuk-form-group"><label class="govuk-label govuk-label--s" for="title" id="title-label">Job title</label><input class="govuk-input" id="title" name="title" type="text"></div>
+<div class="govuk-form-group"><label class="govuk-label govuk-label--s" for="org" id="org-label">Employer</label><input class="govuk-input" id="org" name="org" type="text"></div>
+<div class="govuk-form-group" id="start-group">
+<fieldset class="govuk-fieldset" role="group" aria-describedby="start-hint">
+<legend class="govuk-fieldset__legend govuk-fieldset__legend--s">When did you start?</legend>
+<div id="start-hint" class="govuk-hint">For example, 3 2022</div>
+<div class="govuk-date-input" id="start">
+<div class="govuk-date-input__item"><div class="govuk-form-group">
+<label class="govuk-label govuk-date-input__label" for="start-month">Month</label>
+<input class="govuk-input govuk-date-input__input govuk-input--width-2" id="start-month" name="start-month" type="text" inputmode="numeric">
+</div></div>
+<div class="govuk-date-input__item"><div class="govuk-form-group">
+<label class="govuk-label govuk-date-input__label" for="start-year">Year</label>
+<input class="govuk-input govuk-date-input__input govuk-input--width-4" id="start-year" name="start-year" type="text" inputmode="numeric">
+</div></div>
+</div>
+</fieldset>
+</div>
+<div class="govuk-form-group">
+<div class="govuk-checkboxes" data-module="govuk-checkboxes">
+<div class="govuk-checkboxes__item"><input class="govuk-checkboxes__input" id="still" name="still" type="checkbox" value="yes"><label class="govuk-label govuk-checkboxes__label" for="still">I still do this</label></div>
+</div>
+</div>
+<div class="govuk-form-group" id="end-group">
+<fieldset class="govuk-fieldset" role="group" aria-describedby="end-hint">
+<legend class="govuk-fieldset__legend govuk-fieldset__legend--s">When did you finish?</legend>
+<div id="end-hint" class="govuk-hint">For example, 3 2022</div>
+<div class="govuk-date-input" id="end">
+<div class="govuk-date-input__item"><div class="govuk-form-group">
+<label class="govuk-label govuk-date-input__label" for="end-month">Month</label>
+<input class="govuk-input govuk-date-input__input govuk-input--width-2" id="end-month" name="end-month" type="text" inputmode="numeric">
+</div></div>
+<div class="govuk-date-input__item"><div class="govuk-form-group">
+<label class="govuk-label govuk-date-input__label" for="end-year">Year</label>
+<input class="govuk-input govuk-date-input__input govuk-input--width-4" id="end-year" name="end-year" type="text" inputmode="numeric">
+</div></div>
+</div>
+</fieldset>
+</div>
+<div class="govuk-form-group"><label class="govuk-label govuk-label--s" for="did">What you did (optional)</label><textarea class="govuk-textarea" id="did" name="did" rows="4"></textarea></div>
+<button type="submit" class="govuk-button" data-module="govuk-button">Save</button>
+</form>
+</main>
+</div>
+<script type="module">
+import { initAll } from 'https://cdn.jsdelivr.net/npm/govuk-frontend@5/dist/govuk/govuk-frontend.min.js'
+initAll()
+</script>
+<script src="js/work-add.js"></script>
+</body>
+</html>

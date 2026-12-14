@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="govuk-template govuk-template--rebranded">
+<head>
+<meta charset="utf-8">
+<title>Skills – Work Hub – GOV.UK</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d70b8">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/govuk-frontend@5/dist/govuk/govuk-frontend.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/accessible-autocomplete@3/dist/accessible-autocomplete.min.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="govuk-template__body app-page">
+<script>document.body.className += ' js-enabled' + ('noModule' in HTMLScriptElement.prototype ? ' govuk-frontend-supported' : '');</script>
+<a href="#main-content" class="govuk-skip-link" data-module="govuk-skip-link">Skip to main content</a>
+<header class="govuk-header" data-module="govuk-header">
+<div class="govuk-header__container govuk-width-container app-header">
+<div class="govuk-header__logo">
+<a href="index.html" class="govuk-header__link govuk-header__link--homepage">
+<img src="images/govuk-crown.png" alt="" class="app-header__crown" width="28" height="26">
+<span class="app-header__logotype" aria-hidden="true">GOV<span class="app-header__dot"></span>UK</span>
+<span class="govuk-visually-hidden">GOV.UK</span>
+</a>
+</div>
+<a href="#" class="govuk-header__link app-header__sign-out">Sign out</a>
+</div>
+</header>
+<section class="govuk-service-navigation" aria-label="Service information" data-module="govuk-service-navigation">
+<div class="govuk-width-container">
+<div class="govuk-service-navigation__container">
+<span class="govuk-service-navigation__service-name"><span class="govuk-service-navigation__text">Work Hub</span></span>
+<p class="app-lang">English | <a class="govuk-link" href="#" lang="cy" hreflang="cy">Cymraeg</a></p>
+<nav aria-label="Menu" class="govuk-service-navigation__wrapper">
+<button type="button" class="govuk-service-navigation__toggle govuk-js-service-navigation-toggle" aria-controls="navigation" hidden>Menu</button>
+<ul class="govuk-service-navigation__list" id="navigation">
+<li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">AI work assistant</a></li>
+<li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">Find a job</a></li>
+<li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">Build a CV</a></li>
+<li class="govuk-service-navigation__item"><a class="govuk-service-navigation__link" href="#">Action plan</a></li>
+<li class="govuk-service-navigation__item govuk-service-navigation__item--active"><a class="govuk-service-navigation__link" href="index.html" aria-current="true"><strong class="govuk-service-navigation__active-fallback">My account</strong></a></li>
+</ul>
+</nav>
+</div>
+</div>
+</section>
+<div class="app-phase"><div class="govuk-width-container">
+<div class="govuk-phase-banner">
+<p class="govuk-phase-banner__content">
+<strong class="govuk-tag govuk-phase-banner__content__tag">Beta</strong>
+<span class="govuk-phase-banner__text">This is a new service. Help us improve it and <a class="govuk-link" href="#" target="_blank" rel="noreferrer noopener">give your feedback (opens in new tab)</a>.</span>
+</p>
+</div>
+</div></div>
+<div class="govuk-width-container"><a href="index.html" class="govuk-back-link">Back</a></div>
+<div class="govuk-width-container">
+<main class="govuk-main-wrapper app-main " id="main-content">
+<div class="app-title"><span class="app-ico app-ico--lg"><svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d70b8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"></path></svg></span><div><span class="govuk-caption-l">Your experience</span><h1 class="govuk-heading-l">Skills</h1></div></div>
+
+<div class="govuk-form-group">
+<label class="govuk-label govuk-label--s" for="add-skill">Add a skill</label>
+<div id="add-skill-hint" class="govuk-hint">Start typing, then choose from the list</div>
+<div id="add-skill-container"></div>
+</div>
+
+<section id="suggestions" aria-labelledby="sug-heading" class="govuk-!-margin-bottom-6">
+<h2 class="govuk-heading-s" id="sug-heading">Suggested from your work</h2>
+<ul class="app-sug-list" id="suggestion-list"></ul>
+</section>
+
+<section aria-labelledby="yours-heading" class="govuk-!-margin-bottom-6">
+<h2 class="govuk-heading-s" id="yours-heading">Your skills</h2>
+<div class="app-card" id="skill-list" style="margin:0"></div>
+<p class="govuk-hint" id="none-added" hidden>None added yet</p>
+</section>
+<div class="govuk-visually-hidden" aria-live="polite" id="skills-status"></div>
+
+<a href="index.html" role="button" draggable="false" class="govuk-button" data-module="govuk-button">Save</a>
+</main>
+</div>
+<script type="module">
+import { initAll } from 'https://cdn.jsdelivr.net/npm/govuk-frontend@5/dist/govuk/govuk-frontend.min.js'
+initAll()
+</script>
+<script src="https://cdn.jsdelivr.net/npm/accessible-autocomplete@3/dist/accessible-autocomplete.min.js"></script>
+<script src="js/skills.js"></script>
+</body>
+</html>

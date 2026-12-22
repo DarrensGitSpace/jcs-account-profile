@@ -842,10 +842,11 @@ const useDetails=(sec,extra)=>`<details class="govuk-details"><summary class="go
 const V={};
 const SEC=id=>SECTIONS.find(s=>s.id===id);
 V.profile=()=>{const sc=suggCount(),any=SECTIONS.some(s=>s.status());
- return twoThirds(banner()+`<span class="govuk-caption-xl">Your account</span><h1 class="govuk-heading-xl">Your profile</h1>
+ return twoThirds(banner()+`${sc?`<div class="govuk-notification-banner" role="region" aria-labelledby="sugg-title" data-module="govuk-notification-banner"><div class="govuk-notification-banner__header"><h2 class="govuk-notification-banner__title" id="sugg-title">Important</h2></div><div class="govuk-notification-banner__content"><p class="govuk-notification-banner__heading">We’ve suggested ${plural(sc,'skill')} you might have, based on what you’ve told us. <a class="govuk-notification-banner__link" href="#review-skills-0">Review suggested skills</a></p></div></div>`:''}
+ <span class="govuk-caption-xl">Your account</span><h1 class="govuk-heading-xl">Your profile</h1>
  <p class="govuk-body-l">Tell us about your education, experience and the work you want. We’ll use it across Work Hub so you do not have to tell us the same things twice.</p>
  <p class="govuk-body">You can add information in any order, when it suits you. You do not have to fill everything in.</p>
- ${sc?`<div class="govuk-notification-banner" role="region" aria-labelledby="sugg-title" data-module="govuk-notification-banner"><div class="govuk-notification-banner__header"><h2 class="govuk-notification-banner__title" id="sugg-title">Important</h2></div><div class="govuk-notification-banner__content"><p class="govuk-notification-banner__heading">We’ve suggested ${plural(sc,'skill')} you might have, based on what you’ve told us. <a class="govuk-notification-banner__link" href="#review-skills-0">Review suggested skills</a></p></div></div>`:''}
+ 
  <h2 class="govuk-heading-m">Your information</h2>
  <dl class="govuk-summary-list v11-index">${SECTIONS.map(s=>{const st=s.status();return `<div class="govuk-summary-list__row"><dt class="govuk-summary-list__key">${s.name}</dt><dd class="govuk-summary-list__value">${st||'<span class="v11-muted">Not added</span>'}<span class="v11-use">We use this to ${s.use}.</span></dd><dd class="govuk-summary-list__actions"><a class="govuk-link" href="#${s.id}">${st?'View or change':'Add'}${VH(' '+s.name.toLowerCase())}</a></dd></div>`}).join('')}</dl>
  ${any?'':`<div class="govuk-inset-text">Not sure where to start? Adding your education or work history first lets us suggest skills you might have.</div>`}

@@ -849,10 +849,10 @@ const supSet=()=>!!S.p.support&&Object.keys(S.p.support).some(k=>has(S.p.support
 const SECTIONS=[
  {id:'education',name:'Education',use:'fill in your CV and suggest skills you might have',status:()=>{const n=S.p.education.length;return n?plural(n,'place')+' added':''}},
  {id:'experience',name:'Work history and volunteering',use:'fill in your CV, suggest skills and match you to jobs',status:()=>{const a=S.p.experience,j=a.filter(x=>x.type==='A paid job').length,v=a.filter(x=>x.type==='Volunteering').length,o=a.length-j-v;return a.length?listJoin([j&&plural(j,'job'),v&&plural(v,'volunteering role'),o&&plural(o,'other experience','other experiences')].filter(Boolean))+' added':''}},
- {id:'quals',name:'Qualifications and courses',use:'fill in your CV and find jobs and courses you qualify for',status:()=>{const n=S.p.quals.length;return n?plural(n,'qualification or course','qualifications and courses')+' added':''}},
- {id:'skills',name:'Skills',use:'fill in your CV, match you to jobs and suggest training',status:()=>{const n=S.p.skills.length,s=suggCount();return [n?plural(n,'skill')+' added':'',s?`<strong class="govuk-tag govuk-tag--blue">${plural(s,'suggestion')} to review</strong>`:''].filter(Boolean).join('<br>')}},
- {id:'prefs',name:'Job preferences',use:'show jobs that suit you and suggest what to do next',status:()=>{if(!prefsSet())return '';const p=S.p.prefs;return [(p.roles||[]).slice(0,2).join(', ')||(p.know&&/^No/.test(p.know)?'Open to ideas':''),p.pattern&&lc(p.pattern),p.town&&'near '+p.town].filter(Boolean).join(', ')}},
- {id:'support',name:'Support you might need',use:'suggest support, like help with childcare or travel costs (optional)',status:()=>supSet()?'Added. '+((S.p.support.share||[]).some(x=>!/^No one/.test(x))?'You’ve chosen who can use it':'Only you can see it'):''}];
+ {id:'quals',name:'Qualifications and courses',use:'fill in your CV and find jobs and courses',status:()=>{const n=S.p.quals.length;return n?plural(n,'qualification or course','qualifications and courses')+' added':''}},
+ {id:'skills',name:'Skills',use:'fill in your CV and match you to jobs',status:()=>{const n=S.p.skills.length,s=suggCount();return [n?plural(n,'skill')+' added':'',s?`<strong class="govuk-tag govuk-tag--blue">${plural(s,'suggestion')} to review</strong>`:''].filter(Boolean).join('<br>')}},
+ {id:'prefs',name:'Job preferences',use:'show jobs that suit you',status:()=>{if(!prefsSet())return '';const p=S.p.prefs;return [(p.roles||[]).slice(0,2).join(', ')||(p.know&&/^No/.test(p.know)?'Open to ideas':''),p.pattern&&lc(p.pattern),p.town&&'near '+p.town].filter(Boolean).join(', ')}},
+ {id:'support',name:'Support you might need',use:'suggest support, like help with childcare',status:()=>supSet()?'Added. '+((S.p.support.share||[]).some(x=>!/^No one/.test(x))?'You’ve chosen who can use it':'Only you can see it'):''}];
 
 /* ===== Forms ===== */
 const optV=o=>typeof o==='string'?o:o.v;
@@ -1057,10 +1057,10 @@ ${NOTE('Assumptions in this prototype',[UL(['The Skills API, job matching and Un
 /* ===== Version 15: the profile as a connected, two-way utility ===== */
 const TODAY='29 December 2026';
 const TOOLS=[
- {id:'Build a CV',href:'build-cv',hint:'Fills in your CV, so you can focus on tailoring it to the job',uses:'contact details, work history, education, qualifications and skills'},
- {id:'Find a job',href:'job-match',hint:'Suggests jobs near you that match your skills, experience and preferences',uses:'location, work history, skills and job preferences'},
- {id:'AI work assistant',href:'ai-assistant',hint:'Gives advice that fits your background, without asking you again',uses:'your situation, work history, skills and job preferences'},
- {id:'Action plan',href:'action-plan',hint:'Suggests courses, training and support for where you want to get to',uses:'qualifications, skills, job preferences and support you might need'}];
+ {id:'Build a CV',href:'build-cv',hint:'Fills in your CV for you',uses:'contact details, work history, education, qualifications and skills'},
+ {id:'Find a job',href:'job-match',hint:'Suggests jobs that match your profile',uses:'location, work history, skills and job preferences'},
+ {id:'AI work assistant',href:'ai-assistant',hint:'Gives advice that fits your background',uses:'your situation, work history, skills and job preferences'},
+ {id:'Action plan',href:'action-plan',hint:'Suggests courses, training and support',uses:'qualifications, skills, job preferences and support you might need'}];
 const ASK_OPTS=[{v:'Ask me before adding anything to my profile',hint:'Recommended. Nothing is added unless you say yes'},{v:'Do not ask me. Keep new information in the tool only',hint:'Your profile will only change when you change it here'}];
 const canUse=t=>(S.p.perm.tools||[]).includes(t);
 const askMe=()=>S.p.perm.ask!==ASK_OPTS[1].v;
@@ -1078,7 +1078,7 @@ FLOWS.about={section:'about',title:'Your situation and location',save:'Save',pag
  {k:'travel',type:'radios',label:'How far can you travel to work?',opts:TRAVEL,row:'How far you can travel'}]};
 FLOWS.prefs.pages=FLOWS.prefs.pages.filter(pg=>!['town','travel'].includes(pg.k));
 const aboutSet=()=>Object.keys(S.p.about||{}).some(k=>has(S.p.about[k]));
-SECTIONS.unshift({id:'about',name:'Your situation and location',use:'find jobs near you and suggest support that fits your situation',status:()=>{if(!aboutSet())return '';const a=S.p.about;return [a.town,a.travel&&lc(a.travel),a.situation&&lc(a.situation)].filter(Boolean).join(', ')}});
+SECTIONS.unshift({id:'about',name:'Your situation and location',use:'find jobs near you and suggest support',status:()=>{if(!aboutSet())return '';const a=S.p.about;return [a.town,a.travel&&lc(a.travel),a.situation&&lc(a.situation)].filter(Boolean).join(', ')}});
 SECTIONS.unshift({id:'details',href:'your-details',name:'Contact details',use:'fill in your CV and job applications',status:()=>'Name, email address and phone number from GOV.UK One Login'});
 SEC('prefs').status=()=>{if(!prefsSet())return '';const p=S.p.prefs;return [(p.roles||[]).slice(0,2).join(', ')||(p.know&&/^No/.test(p.know)?'Open to ideas':''),p.pattern&&lc(p.pattern)].filter(Boolean).join(', ')};
 SEC('support').name='Support you might need';

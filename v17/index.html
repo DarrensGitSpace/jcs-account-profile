@@ -623,12 +623,13 @@ button, input, select, textarea { font-family: inherit; }
 /* ---- Version 15 ---- */
 .v16-name{margin:0 0 5px}
 .v16-sugg{display:block;margin:5px 0 0}
+.v16-item .govuk-task-list__hint{margin-top:0}
 .v16-item{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:20px}
 .v16-item .govuk-task-list__name-and-hint{display:block;flex:1 1 0;padding:0}
 .v16-item .govuk-task-list__status{display:block;flex:none;padding:0;text-align:right}
 .v16-item .govuk-task-list__hint{margin-top:0}
 .v16-name{margin:0 0 2px!important}
-.v16-use{flex:0 0 100%;margin:5px 0 0;color:#505a5f;font-family:"GDS Transport",arial,sans-serif;font-size:1rem;line-height:1.25}
+.v16-use{margin:0;color:#505a5f;font-family:"GDS Transport",arial,sans-serif;font-size:1rem;line-height:1.25}
 @media (min-width:40.0625em){.v16-use{font-size:1.1875rem;line-height:1.3157894737}}
 .v15-tasks .govuk-task-list__hint{color:#0b0c0c}
 .v15-tasks .govuk-task-list__hint .v16-use{color:#505a5f}
@@ -1103,7 +1104,7 @@ V.profile=()=>{const p=S.p,pend=p.pending,empty=!realSecs().some(s=>s.status());
  const task=(id,name,href,hint,status)=>`<li class="govuk-task-list__item govuk-task-list__item--with-link"><div class="govuk-task-list__name-and-hint"><a class="govuk-link govuk-task-list__link" href="#${href}" aria-describedby="t15-${id}-hint t15-${id}-status">${name}</a><div id="t15-${id}-hint" class="govuk-task-list__hint">${hint}</div></div><div class="govuk-task-list__status" id="t15-${id}-status">${status}</div></li>`;
  const NA='<strong class="govuk-tag govuk-tag--blue">Not added</strong>';
  const row=s=>{const st=s.id==='skills'?(S.p.skills.length?plural(S.p.skills.length,'skill')+' added':''):s.status();const sc=s.id==='skills'?suggCount():0;
-  return `<li class="govuk-task-list__item v16-item"><div class="govuk-task-list__name-and-hint"><h3 class="govuk-heading-s v16-name">${s.name}</h3>${sc?`<div class="govuk-task-list__hint"><span class="v16-sugg"><a class="govuk-link" href="#review-skills-0">Review ${plural(sc,'suggested skill')}</a></span></div>`:''}</div><div class="govuk-task-list__status"><a class="govuk-link" href="#${s.href||s.id}">${st?'View or change':'Add'}${VH(' '+s.name.toLowerCase())}</a></div><p class="v16-use">Used to ${s.use}.</p></li>`};
+  return `<li class="govuk-task-list__item v16-item"><div class="govuk-task-list__name-and-hint"><h3 class="govuk-heading-s v16-name">${s.name}</h3><p class="v16-use">Used to ${s.use}.</p>${sc?`<div class="govuk-task-list__hint"><span class="v16-sugg"><a class="govuk-link" href="#review-skills-0">Review ${plural(sc,'suggested skill')}</a></span></div>`:''}</div><div class="govuk-task-list__status"><a class="govuk-link" href="#${s.href||s.id}">${st?'View or change':'Add'}${VH(' '+s.name.toLowerCase())}</a></div></li>`};
  const groups=GROUPS.map(([h,ids])=>`<h2 class="govuk-heading-m v15-group">${h}</h2><ul class="govuk-task-list v15-tasks">${ids.map(id=>row(SEC(id))).join('')}</ul>`).join('');
  const start=empty?`<div class="v15-panel"><h2 class="govuk-heading-m">Your profile builds up as you use Work Hub</h2><p class="govuk-body">You can add information here, or as you use our tools. We’ll always ask before saving anything to your profile.</p><ul class="govuk-list govuk-list--spaced"><li><a class="govuk-link" href="#build-cv">Build a CV</a><span class="v15-sub">The jobs and qualifications you add to your CV can be saved here too</span></li><li><a class="govuk-link" href="#ai-assistant">Talk to the AI work assistant</a><span class="v15-sub">It can help you work out what to add, like skills from caring or volunteering</span></li><li><a class="govuk-link" href="#job-match">Search for jobs</a><span class="v15-sub">Tell us where you live and we’ll show jobs nearby</span></li></ul></div>`:'';
  const tools=`<h2 class="govuk-heading-m v15-group">Where your profile is used</h2><p class="govuk-body">You can choose which tools use your profile in <a class="govuk-link" href="#privacy">privacy and permissions</a>.</p><ul class="govuk-task-list v15-tasks">${TOOLS.map((t,i)=>task('tool'+i,t.id,t.href,t.hint+'.',canUse(t.id)?'Uses your profile':'<strong class="govuk-tag govuk-tag--grey">Turned off</strong>')).join('')}</ul>`;

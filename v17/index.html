@@ -624,6 +624,9 @@ button, input, select, textarea { font-family: inherit; }
 .v16-name{margin:0 0 5px}
 .v16-sugg{display:block;margin:5px 0 0;color:#0b0c0c}
 .v17-banner-list{margin-bottom:0}
+.v15-group.govuk-heading-m{margin-bottom:10px}
+ul.v15-tasks>li.govuk-task-list__item:first-child{border-top:2px solid #cecece}
+.v17-intro{margin-top:-5px;margin-bottom:10px}
 .v16-item .govuk-task-list__hint{margin-top:0}
 .v16-item{display:flex;flex-wrap:wrap;align-items:flex-start;column-gap:20px}
 .v16-item .govuk-task-list__name-and-hint{display:block;flex:1 1 0;padding:0}
@@ -1111,7 +1114,7 @@ V.profile=()=>{const p=S.p,pend=p.pending,empty=!realSecs().some(s=>s.status());
   return `<li class="govuk-task-list__item v16-item"><div class="govuk-task-list__name-and-hint"><h3 class="govuk-heading-s v16-name">${s.name}</h3><p class="v16-use">Used to ${s.use}.</p>${sc?`<div class="govuk-task-list__hint"><span class="v16-sugg">We’ve found ${plural(sc,'skill')} you might have. <a class="govuk-link" href="#review-skills-0">Check and add them${VH(' to your skills')}</a></span></div>`:''}</div><div class="govuk-task-list__status"><a class="govuk-link" href="#${s.href||s.id}">${st?'View or change':'Add'}${VH(' '+s.name.toLowerCase())}</a></div></li>`};
  const groups=GROUPS.map(([h,ids])=>`<h2 class="govuk-heading-m v15-group">${h}</h2><ul class="govuk-task-list v15-tasks">${ids.map(id=>row(SEC(id))).join('')}</ul>`).join('');
  const start=empty?`<div class="v15-panel"><h2 class="govuk-heading-m">Your profile builds up as you use Work Hub</h2><p class="govuk-body">You can add information here, or as you use our tools. We’ll always ask before saving anything to your profile.</p><ul class="govuk-list govuk-list--spaced"><li><a class="govuk-link" href="#build-cv">Build a CV</a><span class="v15-sub">The jobs and qualifications you add to your CV can be saved here too</span></li><li><a class="govuk-link" href="#ai-assistant">Talk to the AI work assistant</a><span class="v15-sub">It can help you work out what to add, like skills from caring or volunteering</span></li><li><a class="govuk-link" href="#job-match">Search for jobs</a><span class="v15-sub">Tell us where you live and we’ll show jobs nearby</span></li></ul></div>`:'';
- const tools=`<h2 class="govuk-heading-m v15-group">Where your profile is used</h2><p class="govuk-body">You can choose which tools use your profile in <a class="govuk-link" href="#privacy">privacy and permissions</a>.</p><ul class="govuk-task-list v15-tasks">${TOOLS.map((t,i)=>task('tool'+i,t.id,t.href,t.hint+'.',canUse(t.id)?'Uses your profile':'<strong class="govuk-tag govuk-tag--grey">Turned off</strong>')).join('')}</ul>`;
+ const tools=`<h2 class="govuk-heading-m v15-group">Where your profile is used</h2><p class="govuk-body v17-intro">You can choose which tools use your profile in <a class="govuk-link" href="#privacy">privacy and permissions</a>.</p><ul class="govuk-task-list v15-tasks">${TOOLS.map((t,i)=>task('tool'+i,t.id,t.href,t.hint+'.',canUse(t.id)?'Uses your profile':'<strong class="govuk-tag govuk-tag--grey">Turned off</strong>')).join('')}</ul>`;
  return twoThirds(banner()+pendBanner+`<h1 class="govuk-heading-xl">Your profile</h1>
  <p class="govuk-body-l">The information you give us, kept in one place. We use it to fill things in for you across Work Hub, so you only have to tell us once.</p>
  <p class="govuk-body">You do not need to complete your profile to use our tools. Add what’s useful to you, when it’s useful.</p>

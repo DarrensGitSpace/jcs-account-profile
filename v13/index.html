@@ -641,6 +641,22 @@ button, input, select, textarea { font-family: inherit; }
 .v12-panel{display:flex;gap:15px;align-items:flex-start;padding:20px;margin-bottom:40px;background:#f4f8fb;border-left:6px solid #8eb8dc}
 .v12-panel svg{flex:none;margin-top:2px}
 .v12-panel .govuk-heading-s{margin-bottom:10px}
+/* ---- Account home ---- */
+.acct-stats{display:flex;gap:30px;margin-bottom:20px}
+.acct-stat{font-weight:700;font-size:1.1875rem;line-height:1.3}
+.acct-num{display:block;font-size:3.5rem;line-height:1.1}
+.acct-cols,.acct-rows{list-style:none;margin:0 0 20px;padding:0}
+.acct-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0 30px}
+.acct-cols--one{grid-template-columns:1fr;max-width:31%}
+.acct-item{display:flex;justify-content:space-between;gap:15px;border-top:1px solid #b1b4b6;padding:15px 0 10px}
+.acct-rows .acct-item{align-items:center;border-top:0;border-bottom:1px solid #b1b4b6;padding:20px 0}
+.acct-rows .acct-item:first-child{border-top:1px solid #b1b4b6}
+.acct-rows .acct-item:last-child{border-bottom:0}
+.acct-link,.acct-bold{font-weight:700;font-size:1.1875rem;line-height:1.3157894737}
+.acct-meta{margin:10px 0 0;color:#484949}
+.acct-rows .acct-meta{color:#0b0c0c}
+.acct-chev{flex:none;margin-top:6px;color:#1d70b8}
+@media (max-width:40.0525em){.acct-cols{grid-template-columns:1fr}.acct-cols--one{max-width:none}}
 /* ---- Version 11: GOV.UK patterns only ---- */
 .v11-muted{color:#484949}
 .v11-index .govuk-tag{max-width:none}
@@ -652,7 +668,7 @@ button, input, select, textarea { font-family: inherit; }
 .v11-inset .govuk-heading-m{margin-bottom:10px}
 @media (min-width:40.0625em){.v11-multi{table-layout:auto}.v11-multi .govuk-summary-list__actions{width:1%;white-space:nowrap}.v11-multi .govuk-summary-list__value{width:auto}.v11-index{table-layout:auto}.v11-index .govuk-summary-list__key{width:30%}.v11-index .govuk-summary-list__actions{width:1%;white-space:nowrap}}
 </style>
-</head>
+<style id="gds-fonts">@font-face{font-family:"GDS Transport";font-style:normal;font-weight:400;font-display:fallback;src:url(/assets/fonts/light-94a07e06a1-v2.woff2) format("woff2"),url(/assets/fonts/light-f591b13f7d-v2.woff) format("woff")}@font-face{font-family:"GDS Transport";font-style:normal;font-weight:700;font-display:fallback;src:url(/assets/fonts/bold-b542beb274-v2.woff2) format("woff2"),url(/assets/fonts/bold-affa96571d-v2.woff) format("woff")}</style></head>
 <body class="govuk-template__body">
 <a href="#main-content" class="govuk-skip-link" onclick="event.preventDefault();document.getElementById('main-content').focus()">Skip to main content</a>
 <div class="proto" aria-label="Prototype controls" role="region"><div class="govuk-width-container">
@@ -1000,7 +1016,29 @@ V.sharing=()=>{const sh=S.p.share,e=null;
 V.download=()=>back('profile','Your profile')+twoThirds(`<span class="govuk-caption-l">Your profile</span><h1 class="govuk-heading-l">Download your information</h1><p class="govuk-body">Download everything in your profile as a PDF, for example to take to an appointment.</p><div class="govuk-inset-text">Downloading is not part of this prototype.</div>`);
 V.delete=()=>back('profile','Your profile')+twoThirds(`<span class="govuk-caption-l">Your profile</span><h1 class="govuk-heading-l">Are you sure you want to delete your profile information?</h1><div class="govuk-warning-text"><span class="govuk-warning-text__icon" aria-hidden="true">!</span><strong class="govuk-warning-text__text"><span class="govuk-visually-hidden">Warning</span>This deletes everything in your profile. You cannot undo this.</strong></div><p class="govuk-body">Your Work Hub account, CVs and action plan will not be deleted.</p><div class="govuk-button-group"><button type="button" class="govuk-button govuk-button--warning" data-module="govuk-button" data-act="delete-all">Delete profile information</button><a class="govuk-link" href="#profile">Cancel</a></div>`);
 V['delete-support']=()=>back('support')+twoThirds(`<span class="govuk-caption-l">Support you might need</span><h1 class="govuk-heading-l">Are you sure you want to delete this information?</h1><p class="govuk-body">We’ll delete what you told us about the support you might need. Anyone you shared it with will no longer see it.</p><div class="govuk-button-group"><button type="button" class="govuk-button govuk-button--warning" data-module="govuk-button" data-act="delete-support">Yes, delete it</button><a class="govuk-link" href="#support">No, keep it</a></div>`);
-V['account-home']=()=>twoThirds(`<span class="govuk-caption-xl">Your account</span><h1 class="govuk-heading-xl">Account home</h1><p class="govuk-body">This page is not part of this prototype.</p><ul class="govuk-list"><li><a class="govuk-link" href="#profile">Your profile</a></li><li><a class="govuk-link" href="#build-cv">Your CVs</a></li><li><a class="govuk-link" href="#action-plan">Your action plan</a></li></ul>`);
+/* ---- Account home: Work Hub tools only, matching the live service ---- */
+V['account-home']=()=>{const chev='<svg class="acct-chev" xmlns="http://www.w3.org/2000/svg" width="7" height="12" viewBox="0 0 7 12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4 0 0 1.4 4.6 6 0 10.6 1.4 12l6-6z"/></svg>';
+ const item=(t,meta,cls='')=>`<li class="acct-item ${cls}"><div><a class="govuk-link govuk-link--no-visited-state acct-link" href="#not-built">${t}</a><p class="govuk-body acct-meta">${meta}</p></div>${chev}</li>`;
+ return `<span class="govuk-caption-l">Work hub account</span><h1 class="govuk-heading-xl">Welcome back!</h1>
+ <h2 class="govuk-heading-m">Progress in last 7 days</h2>
+ <div class="acct-stats"><a class="govuk-link govuk-link--no-visited-state acct-stat" href="#not-built"><span class="acct-num">0</span>Job applications</a><a class="govuk-link govuk-link--no-visited-state acct-stat" href="#not-built"><span class="acct-num">0</span>Jobs saved</a></div>
+ <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+ <h2 class="govuk-heading-m">Previous job searches</h2>
+ <ul class="acct-cols">${item('Warehouse jobs in Leeds','Searched 16 Dec 2026')}${item('Forklift driver jobs in LS4','Searched 9 Dec 2026')}${item('Team leader jobs in Leeds','Searched 14 Nov 2026')}</ul>
+ <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+ <h2 class="govuk-heading-m">Previous chats</h2>
+ <ul class="acct-rows">${item('Find out what skills I have','Started 25 Nov 2026')}${item('Help me get a better paid job','Started 18 Dec 2026')}${item('I want to write the best CV ever','Started 22 Jul 2026')}</ul>
+ <p class="govuk-body"><a class="govuk-link govuk-link--no-visited-state acct-bold" href="#not-built">View all chats</a></p>
+ <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+ <h2 class="govuk-heading-m">Your CV</h2>
+ <p class="govuk-body">Last edited on 20 Dec 2026</p>
+ <a href="#build-cv" role="button" draggable="false" class="govuk-button" data-module="govuk-button">Continue editing</a>
+ <p class="govuk-body"><a class="govuk-link govuk-link--no-visited-state acct-bold" href="#not-built">View all your CVs</a></p>
+ <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+ <h2 class="govuk-heading-m">Manage account</h2>
+ <p class="govuk-body">You are currently signed in as:<br>alex.taylor@example.com</p>
+ <ul class="acct-cols acct-cols--one">${item('Delete account','You can delete your Work Hub account and remove any data associated')}</ul>`};
+
 V['your-details']=()=>back('profile','Your profile')+twoThirds(`<h1 class="govuk-heading-l">Your details</h1><p class="govuk-body">Your name, email address and phone number come from GOV.UK One Login.</p>`);
 V['not-built']=()=>back('profile','Your profile')+twoThirds(`<h1 class="govuk-heading-l">Not in this prototype</h1><p class="govuk-body">This page is not part of the profile prototype. Go back to <a class="govuk-link" href="#profile">your profile</a>.</p>`);
 const NOTE=(h,items)=>`<h2 class="govuk-heading-m">${h}</h2>${items.map(x=>x.startsWith('<')?x:`<p class="govuk-body">${x}</p>`).join('')}`;
@@ -1032,7 +1070,7 @@ phone.addEventListener('change',()=>placeMenus(phone.matches));
 
 const PROFILE_RE=/^(profile|education|experience|quals|skills|prefs|support|sharing|download|delete|add-|edit-|remove-|review-|flow-|check-|start-|skills-jobs)/;
 function chrome(v){
- document.getElementById('hdrlinks').innerHTML=`<div class="hdr-item"><a href="#profile"${PROFILE_RE.test(v)?' aria-current="page"':''}>My profile</a></div><div class="hdr-item"><a href="#profile">Sign out</a></div>`;
+ document.getElementById('hdrlinks').innerHTML=`<div class="hdr-item"><a href="#profile"${PROFILE_RE.test(v)?' aria-current="page"':''}>Your profile</a></div><div class="hdr-item"><a href="#profile">Sign out</a></div>`;
  placeMenus(false);closeMenus();
  const cur={'account-home':'account-home','find-a-job':'find-a-job','build-cv':'build-cv','action-plan':'action-plan'}[v];
  const li=(t,h)=>`<li class="govuk-service-navigation__item${cur===h?' govuk-service-navigation__item--active':''}"><a class="govuk-service-navigation__link" href="#${h}"${cur===h?' aria-current="page"':''}>${cur===h?`<strong class="govuk-service-navigation__active-fallback">${t}</strong>`:t}</a></li>`;
